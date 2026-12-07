@@ -1,0 +1,4 @@
+interface:
+  display_name: "yskill · 鸢算科技 HPC 集群"
+  short_description: "查询鸢算集群软件、账号分区与提交方法，按自己的输入测试并行性能"
+  default_prompt: "用 $yskill 查看我的输入适合哪些资源，给出本集群实际可用的提交与调优方案。"

@@ -1,0 +1,44 @@
+# 用自己的 VASP 输入找加速参数
+
+查看用户指定的 INCAR、POSCAR、KPOINTS（使用 KSPACING 时可无此文件）以及已有的 OUTCAR。记录实际 NKPTS、NBANDS、原子数、ENCUT、计算方法、磁性及是否读取 WAVECAR。3×3×3 网格有 27 个原始格点，经对称性处理后实际数可能更少。优先取 OUTCAR 中的 NKPTS。只有输入且不确定时，先做一次短基线。用户授权文件只在本人目录使用。
+
+## CPU 单节点
+
+6.6.1 的 8173M 普通版模板启动 56 MPI × 1 线程。普通单体系纯 MPI 的进程数 = KPAR × NCORE × 带并行组数。组内进程数应能被 NCORE 整除。NCORE 指几个 MPI 进程共同处理一个轨道，OpenMP 线程数另算。删除旧 NPAR，避免覆盖预期 NCORE。Γ 单点固定 KPAR=1，可试 NCORE=4、7、14。多 k 点先固定一个共同合法的 NCORE 比 KPAR=1、2、4，然后在较快的 KPAR 下调 NCORE。例如 56 MPI、KPAR=4 时组内 14 进程，可试 2、7、14。KPAR 不超过实际 k 点且整除 MPI 数。不能均分 k 点时比较实际时间，尤其在 k 点很多时。IMAGES（如 NEB）、杂化泛函、GW 等先按算法及每图像资源核对，不能直接套普通单体系候选。使用 OpenMP 构建时 VASP 的 NCORE 行为不同，单独测试。[本集群六种规模 CPU 扫描](https://yuansuan.top/docs/vasp-cpu-parameters/) · [VASP NCORE](https://vasp.at/wiki/NCORE)
+
+## GPU
+
+单节点每卡 1 个 MPI 进程，--ntasks 与 --gres 的卡数同改，保留该版本启动器和绑核方式。NCORE=1，清除 NPAR。Γ 单点固定 KPAR=1。选择支持对应方法的可执行文件，不能仅凭 NKPTS=1 将非 Γ 点改用 vasp_gam。多 k 点固定 NSIM=32 比较合法 KPAR，再分别在前两组试 NSIM=8、16、32、64。NSIM 改变批处理和显存用量，遇到显存不足先缩小 NSIM 并记录。先单卡，再视规模、订购上限与预算试 2、4 卡。P100 与 V100 分别测。固定物理参数，检查实际 NBANDS 有无因并行分组被程序补齐。[本集群 GPU 参数扫描](https://yuansuan.top/docs/vasp-gpu-parameters/) · [VASP KPAR](https://vasp.at/wiki/KPAR) · [VASP NSIM](https://vasp.at/wiki/NSIM)
+
+~~~bash
+Y=/etc/codex/skills/yskill
+python3 "$Y/scripts/vasp_plan.py" --backend cpu --ranks 56 --outcar OUTCAR
+python3 "$Y/scripts/vasp_plan.py" --backend gpu --ranks 4 --outcar OUTCAR
+python3 "$Y/scripts/vasp_plan.py" --backend gpu --ranks 4 --outcar OUTCAR --kpar 2
+~~~
+
+第三条仅在 KPAR=2 合法时使用。这个命令只列候选。
+
+## 一次实际操作
+
+以核时用户、普通 VASP 6.6.1、至少两个实际 k 点的 V100 双卡常规 SCF 为例。在用户自己的测试父目录准备一份 clean 基线子目录，内含所需输入及引用文件。排除历史结果或给每组相同初态。在 clean 中执行 yskit，选择 VASP、普通 6.6.1、复制 Slurm 脚本、核时用户/V100。以下使用两个尚不存在的目录名。
+
+~~~bash
+mkdir k1-s32 k2-s32
+cp -a clean/. k1-s32/
+cp -a clean/. k2-s32/
+cd k1-s32
+cat sub_vasp.6.6.1_v100.sh
+vim sub_vasp.6.6.1_v100.sh
+vim INCAR
+sbatch sub_vasp.6.6.1_v100.sh
+cd ../k2-s32
+vim sub_vasp.6.6.1_v100.sh
+vim INCAR
+sbatch sub_vasp.6.6.1_v100.sh
+squeue -u "$USER"
+~~~
+
+两个脚本均设 #SBATCH --ntasks=2、#SBATCH --gres=gpu:v100-16g:2，保留核时分区及相同每进程线程数。两个 INCAR 均设 NSIM = 32、NCORE = 1，各保留一条 KPAR，第一组为 1，第二组为 2。CPU 案例改用 sub_vasp_6.6.1_8173m.sh，按 CPU 分组修改 INCAR。套餐 GPU 用对应 tc 模板与实际订购型号。
+
+作业完成后，在各组中打开 OUTCAR。开头核对 distrk、distr、NKPTS 和 NBANDS，末尾读 Elapsed time (sec)，再看 OSZICAR 的电子步数、能量和收敛情况。做离子步测试可另统计相同步数的 LOOP+ 行 real time。只比电子步则取同一窗口的 LOOP real。两者和 Slurm 计费墙时分别报告。本站 Si63 空位 k333、双 V100 16 GB 将 KPAR 从 1 改成 2，程序时间从 38.07 秒降至 28.275 秒。另一组密网格 64 原子八卡测试，P100 最快已测 KPAR/NSIM 为 8/16，V100 为 4/16。具体体系以自己的输出为准。[Si63 与多卡效率](https://yuansuan.top/docs/compute-bench-vasp/)
