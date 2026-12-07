@@ -17,6 +17,20 @@ codex
 - `$yskill 读取当前目录的 VASP OUTCAR，给我 56 核 CPU 的 KPAR、NCORE 试算方案。`
 - `$yskill 我想用同一份 md.tpr 比较 GROMACS 的并行布局，应该改哪里、看哪个结果？`
 
+## 按软件查调优方法
+
+[软件指南索引](SKILL.md)覆盖 27 款软件，可按名称直接打开。例如：
+
+| 我的算例 | 对应指南 |
+|---|---|
+| VASP 怎么用自己的 k 点测试 KPAR、NCORE 或 NSIM？ | [VASP](references/vasp.md) |
+| ABACUS 的 PW、LCAO 在 CPU 和 V100 上怎么选？ | [ABACUS](references/abacus.md) |
+| 四张 P100 跑 CP2K，MPI 进程和 OpenMP 线程怎么配？ | [CP2K](references/cp2k.md) |
+| 一张 GPU 跑多个 LAMMPS 进程，脚本里的卡数怎么写？ | [LAMMPS](references/lammps.md) |
+| 只有 md.tpr，怎么比较 GROMACS 的两种 MPI 布局？ | [GROMACS](references/gromacs.md) |
+
+各软件共用的对照试算、核时比较、吞吐统计与绘图示例在[试算与计时方法](references/benchmark.md)。
+
 ## 仓库内容
 
 | 路径 | 作用 |

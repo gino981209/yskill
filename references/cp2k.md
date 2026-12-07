@@ -1,0 +1,15 @@
+# CP2K 并行试算
+
+**CPU**　2026.2 的 8173M 模板是 28×2，模块 cp2k/2026.2-8173m。cp2k.psmp 读 input.inp，写 cp2k.out。固定 56 核先试 56×1、28×2、14×4，在各副本修改 --ntasks 和 --cpus-per-task，保留 OMP_NUM_THREADS 跟随 Slurm 及原 MPI 的绑核设置。坐标、基组、势、网格、SCF、起始波函数和输出频率保持相同。MPI 进程多时分别检查每 rank 的数据复制开销与内存。
+
+**GPU**　2026.2 核时模板默认单卡 1×2。同一张卡先比 1×2 与 1×4（如可分配），再在 2 或 4 卡上从每卡 1 MPI 开始。四卡 4×4 需要 4 张卡和 16 个 CPU 核。同步修改 --gres、--ntasks、--cpus-per-task，保留模板的 MPI 绑核和线程设置。读取分区实际 CPU/卡约束。同卡多 MPI 会共享显存，先确认基线。同一 Quickstep 方法下区分普通 DFT 与混合泛函、传统 HFX 与 RI-HFX，对照程序实际启用的 DBCSR、GRID 等后端和各步骤时间。[CP2K GPU 参数](https://yuansuan.top/docs/cp2k-gpu-parameters/)
+
+~~~bash
+cat sub_cp2k_2026.2_8173m.sh
+vim sub_cp2k_2026.2_8173m.sh
+sbatch sub_cp2k_2026.2_8173m.sh
+~~~
+
+以套餐用户的四张 P100 为例，先用 yskit status 确认本人有效套餐尚可用 4 卡，复制 tc_user 下 CP2K 2026.2 的 P100 脚本 sub_cp2k_2026.2_p100.sh。保留 --partition=gpu-8p100-tc、cp2k/2026.2-p100、线程变量和原 mpirun 绑核行，修改 --gres=gpu:p100-16g:4、--ntasks=4。同一算例先设 --cpus-per-task=2，再在独立目录试 4（共 16 CPU），分别 sbatch 提交。可串行完成两组以适配四卡套餐上限。历史 96 原子 PBE 在四张 P100、4×2 的时间为 52.872 秒，4×4 的收益需要用实际输入测。公开验收记录在 /public/slurm_scripts/tc_user/cp2k/2026.2/VALIDATION.md。
+
+完成后读 cp2k.out 的 SCF 迭代、ENERGY、TIMING 表中 CP2K 总时间及 PROGRAM ENDED AT。核对 Slurm 退出码和内存。本站 water64 算例 8173M 为 84.755 秒，V100 16 GB 单卡为 211.28 秒。客户的基组、网格、求解器会改变瓶颈，先用真实输入测试。[CP2K CPU/GPU 实测](https://yuansuan.top/docs/compute-bench-cp2k/)

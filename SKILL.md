@@ -9,8 +9,23 @@ description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 m
 
 - 询问账号、节点、CPU/GPU、分区、核时、存储、提交或排障，读 [集群使用](references/cluster.md)。
 - 询问“有什么软件、怎么用、在哪里运行”，按 [软件执行位置与功能](references/software.md) 区分轻量操作、计算和工具链，运行下方查询。给软件的完整模块名、入口命令、适用功能及用户类型对应的真实模板。在目录里运行 `yskit` 复制模板，先 `cat` 看全文，再用 `vim` 说明具体改哪几行。
-- 询问“我的输入怎样最快或最省”，先读 [试算与计时](references/benchmark.md)，再读 [VASP](references/vasp.md)、[CP2K、LAMMPS、GROMACS](references/parallel.md) 或 [其他软件](references/other.md)。先检查用户指定的输入文件和已有输出，列出少量有区分度的试算，给每组 MPI、每进程线程、卡数、程序参数、比较指标及预计核时。用户只问怎么做时提供方案。用户请实际测试时按已授权资源提交，记录作业号，依据有效试算报告最快或最省的配置。
-- 上机前查找当前平台的具体版本、模板和官网教程。以下命令均为只读。脚本可从任意工作目录运行。官网文档索引按专题、标题和网址标识搜索，也可直接按原文地址访问。新在线文档以官网为准。
+- 询问“我的输入怎样最快或最省”，先按下表打开对应软件的指南，用[共用试算与计时方法](references/benchmark.md)设计对照。先检查用户指定的输入文件和已有输出，列出少量有区分度的试算，给每组 MPI、每进程线程、卡数、程序参数、比较指标及预计核时。用户只问怎么做时提供方案。用户请实际测试时按已授权资源提交，记录作业号，依据有效试算报告最快或最省的配置。
+- 软件没有单独的调优页时，从[软件执行位置与功能](references/software.md)确认运行方式，再按软件名、功能检索官网教程。
+
+## 按软件查调优方法
+
+| 计算内容 | 软件指南 |
+|---|---|
+| 电子结构 | [VASP](references/vasp.md)、[CP2K](references/cp2k.md)、[ABACUS](references/abacus.md)、[QE（Quantum ESPRESSO）](references/qe.md) |
+| 分子动力学 | [LAMMPS](references/lammps.md)、[GROMACS](references/gromacs.md)、[GPUMD](references/gpumd.md) |
+| 量子化学 | [Gaussian](references/gaussian.md)、[ORCA](references/orca.md)、[REST](references/rest.md) |
+| 机器学习势与结构生成 | [DeePMD-kit](references/deepmd-kit.md)、[DP-GEN](references/dpgen.md)、[MACE](references/mace.md)、[Calorine](references/calorine.md)、[MatterSim](references/mattersim.md)、[MatterGen](references/mattergen.md) |
+| 声子与热输运 | [Phonopy](references/phonopy.md)、[phono3py](references/phono3py.md)、[ALAMODE](references/alamode.md)、[thirdorder](references/thirdorder.md)、[ShengBTE](references/shengbte.md) |
+| Wannier 模型与分析工具 | [Wannier90](references/wannier90.md)、[WannierTools](references/wanniertools.md)、[ASE](references/ase.md)、[Bader](references/bader.md)、[Critic2](references/critic2.md)、[VASPKIT](references/vaspkit.md) |
+
+## 查询当前模块、模板和教程
+
+以下为只读查询。Y 指向包含 SKILL.md 的技能目录。示例使用 login01 公共安装位置，个人安装时替换为自己的目录。模块和模板查询在集群上执行，官网索引可在本机检索。
 
 ```bash
 Y=/etc/codex/skills/yskill

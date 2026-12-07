@@ -11,6 +11,7 @@
 单节点每卡 1 个 MPI 进程，--ntasks 与 --gres 的卡数同改，保留该版本启动器和绑核方式。NCORE=1，清除 NPAR。Γ 单点固定 KPAR=1。选择支持对应方法的可执行文件，不能仅凭 NKPTS=1 将非 Γ 点改用 vasp_gam。多 k 点固定 NSIM=32 比较合法 KPAR，再分别在前两组试 NSIM=8、16、32、64。NSIM 改变批处理和显存用量，遇到显存不足先缩小 NSIM 并记录。先单卡，再视规模、订购上限与预算试 2、4 卡。P100 与 V100 分别测。固定物理参数，检查实际 NBANDS 有无因并行分组被程序补齐。[本集群 GPU 参数扫描](https://yuansuan.top/docs/vasp-gpu-parameters/) · [VASP KPAR](https://vasp.at/wiki/KPAR) · [VASP NSIM](https://vasp.at/wiki/NSIM)
 
 ~~~bash
+# 在个人电脑上，把 Y 改为包含 SKILL.md 的实际目录
 Y=/etc/codex/skills/yskill
 python3 "$Y/scripts/vasp_plan.py" --backend cpu --ranks 56 --outcar OUTCAR
 python3 "$Y/scripts/vasp_plan.py" --backend gpu --ranks 4 --outcar OUTCAR
