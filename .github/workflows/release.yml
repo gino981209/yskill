@@ -1,29 +1,58 @@
 name: Publish yskill release
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    tags: ['v*.*.*']
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
+concurrency:
+  group: yskill-publish
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Verify runtime manifest and build the download
-        run: python3 -B tools/package_release.py --tag "$GITHUB_REF_NAME" --output "$RUNNER_TEMP/release"
+      - name: Select existing annotated release tag
+        id: select
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            tag=$(python3 -c 'import json; print("v"+json.load(open("manifest.json"))["version"])')
+            git show-ref --quiet --verify "refs/tags/$tag" || exit 0
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(git cat-file -t "refs/tags/$tag")" == tag ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Verify and package the tagged runtime
+        if: steps.select.outputs.tag != ''
+        env:
+          TAG: ${{ steps.select.outputs.tag }}
+        run: |
+          mkdir "$RUNNER_TEMP/tagged"
+          git archive "refs/tags/$TAG" | tar -x -C "$RUNNER_TEMP/tagged"
+          python3 -B "$RUNNER_TEMP/tagged/tools/package_release.py" --root "$RUNNER_TEMP/tagged" --tag "$TAG" --output "$RUNNER_TEMP/release"
+          git for-each-ref --format='%(contents)' "refs/tags/$TAG" > "$RUNNER_TEMP/notes"
       - name: Publish archive and checksum
+        if: steps.select.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.select.outputs.tag }}
         run: |
-          cd "$RUNNER_TEMP/release"
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            mkdir existing
-            gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" -D existing -p 'yskill.zip*'
-            cmp existing/yskill.zip yskill.zip
-            cmp existing/yskill.zip.sha256 yskill.zip.sha256
+          out="$RUNNER_TEMP/release"
+          if gh release view "$TAG" --json isDraft --jq .isDraft > "$RUNNER_TEMP/draft"; then
+            if [[ "$(cat "$RUNNER_TEMP/draft")" == true ]]; then
+              gh release upload "$TAG" "$out/yskill.zip" "$out/yskill.zip.sha256" --clobber
+              gh release edit "$TAG" --draft=false --notes-file "$RUNNER_TEMP/notes"
+            else
+              gh release download "$TAG" -D "$RUNNER_TEMP/existing" -p 'yskill.zip*'
+              cmp "$RUNNER_TEMP/existing/yskill.zip" "$out/yskill.zip"
+              cmp "$RUNNER_TEMP/existing/yskill.zip.sha256" "$out/yskill.zip.sha256"
+            fi
           else
-            gh release create "$GITHUB_REF_NAME" yskill.zip yskill.zip.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --title "yskill $GITHUB_REF_NAME" --notes-from-tag
+            gh release create "$TAG" "$out/yskill.zip" "$out/yskill.zip.sha256" --verify-tag --title "yskill $TAG" --notes-file "$RUNNER_TEMP/notes"
           fi
