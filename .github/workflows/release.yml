@@ -1,0 +1,29 @@
+name: Publish yskill release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify runtime manifest and build the download
+        run: python3 -B tools/package_release.py --tag "$GITHUB_REF_NAME" --output "$RUNNER_TEMP/release"
+      - name: Publish archive and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/release"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            mkdir existing
+            gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" -D existing -p 'yskill.zip*'
+            cmp existing/yskill.zip yskill.zip
+            cmp existing/yskill.zip.sha256 yskill.zip.sha256
+          else
+            gh release create "$GITHUB_REF_NAME" yskill.zip yskill.zip.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --title "yskill $GITHUB_REF_NAME" --notes-from-tag
+          fi

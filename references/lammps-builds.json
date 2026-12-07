@@ -1,0 +1,1267 @@
+{
+  "schema": 1,
+  "cases": {
+    "eam": {
+      "label": "金属铜 EAM · pair_style eam",
+      "modules": [
+        "lammps/22Jul2025_update6-8173m",
+        "lammps/22Jul2025_update6-p100-gpu",
+        "lammps/22Jul2025_update6-p100-kokkos",
+        "lammps/22Jul2025_update6-v100-gpu",
+        "lammps/22Jul2025_update6-v100-kokkos"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/lammps-performance/",
+        "https://yuansuan.top/docs/lammps-parameters/"
+      ],
+      "scope": "六档规模的实测使用 22Jul2025 Update 6，硬件为 8173M、P100 16GB 和 V100 16GB。套餐 V100 32GB 共用构建，该表未测此卡型。脚本给出起点，复现图表请按实测指南设置进程、线程和通信参数。"
+    },
+    "tersoff": {
+      "label": "共价硅 Tersoff · pair_style tersoff",
+      "modules": [
+        "lammps/22Jul2025_update6-8173m",
+        "lammps/22Jul2025_update6-p100-gpu",
+        "lammps/22Jul2025_update6-p100-kokkos",
+        "lammps/22Jul2025_update6-v100-gpu",
+        "lammps/22Jul2025_update6-v100-kokkos"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/lammps-performance/",
+        "https://yuansuan.top/docs/lammps-parameters/"
+      ],
+      "scope": "六档规模的实测使用 22Jul2025 Update 6，硬件为 8173M、P100 16GB 和 V100 16GB。套餐 V100 32GB 共用构建，该表未测此卡型。脚本给出起点，复现图表请按实测指南设置进程、线程和通信参数。"
+    },
+    "water": {
+      "label": "SPC/E 水 · lj/cut/coul/long、PPPM、SHAKE",
+      "modules": [
+        "lammps/22Jul2025_update6-8173m",
+        "lammps/22Jul2025_update6-p100-gpu",
+        "lammps/22Jul2025_update6-p100-kokkos",
+        "lammps/22Jul2025_update6-v100-gpu",
+        "lammps/22Jul2025_update6-v100-kokkos"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/lammps-performance/",
+        "https://yuansuan.top/docs/lammps-parameters/"
+      ],
+      "scope": "六档规模的实测使用 22Jul2025 Update 6，硬件为 8173M、P100 16GB 和 V100 16GB。套餐 V100 32GB 共用构建，该表未测此卡型。脚本给出起点，复现图表请按实测指南设置进程、线程和通信参数。"
+    },
+    "deepmd": {
+      "label": "DeePMD 普通 TF/PT 模型 · pair_style deepmd",
+      "modules": [
+        "lammps/22Jul2025_update6-deepmd-3.2.0-source-p100-gpu",
+        "lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-gpu"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/deepmd-lammps-model-interface/",
+        "/public/software/package/deepmd-kit/3.2.0/build/logs/verification-summary.json"
+      ],
+      "scope": "3.2.0 源码构建。教学 .pb/.pth 在 P100 和 V100 16GB 有固定结构实算，另有 P100 和 V100 32GB 单双卡安装验收。模型须与此版兼容。",
+      "arguments": "in.lammps deepmd",
+      "unavailable": "普通 DeePMD 本表登记的是 P100、V100 的 GPU 模板。"
+    },
+    "deepmd-kk": {
+      "label": "DeePMD 图模型 .pt2 · deepmd/kk",
+      "modules": [
+        "lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-kokkos"
+      ],
+      "references": [
+        "/public/software/package/deepmd-kit/3.2.0/build/logs/verification-summary.json"
+      ],
+      "scope": "3.2.0 的 V100 KOKKOS 构建。图输入 .pt2 在 V100 32GB 单、双卡通过。核时 V100 16GB 使用同一构建，本记录没有该卡型的图模型实算。",
+      "arguments": "in.lammps deepmd-kk",
+      "unavailable": "此 .pt2 路径只登记 V100 KOKKOS。P100 计算能力 6.0，低于该 Triton 路径要求的 7.0。"
+    },
+    "conp2": {
+      "label": "原版 CONP2 恒电势电极 · fix conp/conq",
+      "modules": [
+        "lammps/27May2021-conp2-8173m"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/lammps-conp2-electrodes/"
+      ],
+      "scope": "原版 USER-CONP2 v1.2.0 CPU MPI。dilute 教程给出 500 步的电极电荷结果；按输入设置环境变量 N。",
+      "unavailable": "原版 CONP2 的公开模板只提供 8173M CPU，用 --hardware cpu 查询。"
+    },
+    "plumed": {
+      "label": "集体变量与偏置 · fix plumed",
+      "modules": [
+        "lammps/22Jul2025_update6-8173m",
+        "lammps/22Jul2025_update6-p100-gpu",
+        "lammps/22Jul2025_update6-p100-kokkos"
+      ],
+      "references": [
+        "https://yuansuan.top/docs/lammps-plumed/"
+      ],
+      "scope": "基础 PLUMED 联算，CPU、P100 GPU 包、P100 KOKKOS 对应历史作业 99、100、116。输入需引用自己的 plumed.dat。教程展示操作方法。",
+      "unavailable": "本条基础偏置作业记录覆盖 8173M 和 P100。其他构建可在全部清单中核对，其偏置输入需单独查证。"
+    }
+  },
+  "builds": [
+    {
+      "module": "lammps/22Jul2025_update6-8173m",
+      "release": "22Jul2025_update6",
+      "hardware": "cpu",
+      "backend": "mpi",
+      "default": true,
+      "dependencies": [
+        "oneapi/2024.2",
+        "plumed/2.9.4-oneapi2024.2"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/8173m/sub_22Jul2025_update6_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "de0f5a7bf0872cdcb3aaa1229c2c321331b6533a718dfd667528b6e91199c9eb"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6/8173m/sub_22Jul2025_update6_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "de0f5a7bf0872cdcb3aaa1229c2c321331b6533a718dfd667528b6e91199c9eb"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.1.3-source-p100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.1.3-source",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.1.3"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "9d951ecc718b42a0e7547d3289f9487691a7c4fefb9702e8dd77ba31bf1ed745"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "53ac369160e59b8b09c761217eadd1d7fee51cce08e3e5a91cadb51b830e79de"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.1.3-source-p100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.1.3-source",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.1.3"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "308a5de91cd95831c738b37ed4c531eeb7323f7b027584200772156df6b64fcd"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "06bf967b973e3b4b0d7f3107900875ed26b62a7d3ff03f419f08bb325cf2fd95"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.1.3-source-v100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.1.3-source",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.1.3"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "b85aea0354bc1aa68b4f816d0c12cd04d82bf8b0b319d0bb734591622482732e"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "25a453d57c7acd7aa04b107b8ff98e2db5ce978b6731911216d3d1cb579e34b9"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.1.3-source-v100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.1.3-source",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.1.3"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "793bb45e7cb581f57918f2e28ebf5f505254efce94c83a2bdd24baf9a054855c"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.1.3-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "2dffbf51c03aacea0f5734d29bda17c210242508ee39dc0c12056e23a7de3957"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-p100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.9"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/p100/gpu/sub_deepmd_plumed_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "8f2479c30927d158a29f3b144a4cd678ed3f9386cd367a0202fffc37752d937a"
+          },
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/p100/gpu/sub_deepmd_plumed_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "c56c030ae4b2048565ef074b5da7070c7e693cd3b85ae904cfd459aced6f2ee1"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/p100/gpu/sub_deepmd_plumed_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "f7d437fac99998a2a844a1246b278feda8765db88ce367e6c3ed29e018cb8d4e"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-p100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.9"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/p100/kokkos/sub_deepmd_plumed_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "177f8d318572a64094f688fa2fb6eeafb6e1fb3970f271e3148c8bce05984810"
+          },
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/p100/kokkos/sub_deepmd_plumed_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "ce3d02020a0b9840691476ae7359aa5e08357b5678e4e36a6b26f4f4ffc448a0"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/p100/kokkos/sub_deepmd_plumed_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "d9ab00f2645562f8caa68f6003223e86bfd2d03e11cd60e3dbf6a60180d2d52e"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-v100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.9"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/v100/gpu/sub_deepmd_plumed_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "332f40d9ab050e24943a32a8e5ddae62d92adafa0a14c3ef369b481098717889"
+          },
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/v100/gpu/sub_deepmd_plumed_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "2c8c3aa80d516a7862b623b9291336d85fa9f84984f39b6dc23fcef21af289aa"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/v100/gpu/sub_deepmd_plumed_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "0ddd21fcb1b5fb2dbf938f4b1072d86bad016134d750ef26bd049f00a79eb8d5"
+          }
+        ]
+      },
+      "note": "此旧 DeePMD/PLUMED 2.9.4 组合在 V100 32GB 上的四卡 FIRE 历史故障未复测。"
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-v100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.9"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/v100/kokkos/sub_deepmd_plumed_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "d0e5bc040ec27e1b767fb04c655460e2189e5799f4422abb3727eb32d15b5a2c"
+          },
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/v100/kokkos/sub_deepmd_plumed_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "ecc2ac3f61717bdeeaad8f04e0fe85083594acc5f007e72f1dfff58b101fcdec"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4/v100/kokkos/sub_deepmd_plumed_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "fb595de6c8eb0c1adcdf297a268a0b5966f0ebdb097e9202b6e80951e09575fd"
+          }
+        ]
+      },
+      "note": "此旧 DeePMD/PLUMED 2.9.4 组合在 V100 32GB 上的四卡 FIRE 历史故障未复测。"
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-source-p100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.2.0-source",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.2.0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "ee889c7df1ddb0b5fd646c04e67f0f9001e45fd40f07c9eb7857661c453e7f99"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "929d3fa6282e7f560af50a219c9e4f993e09eee19b7122ea7a8606a636ecf5ce"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-source-p100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.2.0-source",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.2.0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "201567f0b93d778488c8636291b000f4642f87b17a953e6d3c805b2adf40a923"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "7d20d5730d5e3b11042558e7e868629f1f2944e2166a551eb01cadf046d2b7fc"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-gpu",
+      "release": "22Jul2025_update6-deepmd-3.2.0-source",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.2.0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "a59e98ee089b30f44c15dad24e5bc82948f383770b5656de76d8481c938ff027"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "d9a5e715bbb564daba38bf6c9ade8b1b960b81f04e6e9c7b4718c2582e7a9215"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-kokkos",
+      "release": "22Jul2025_update6-deepmd-3.2.0-source",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.2.0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "ebbe321883114a618bf023b65b0affa649188f9e3f2ae192bbc754de4cc7cb0b"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "3fa34dc6308ebca41ab0d48eb585cc9dd837605298b1c98a493fd967c03cfa97"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-p100-gpu",
+      "release": "22Jul2025_update6",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/p100/gpu/sub_22Jul2025_update6_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "d4fbee8134ef2aa5fdf79c471ad8020d559410119870ad6793323d724446e9bb"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6/p100/gpu/sub_22Jul2025_update6_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "eb9503d009e8a5bc8c646a1aad5dc211a0854731aaa8d396b704509b3fd8e251"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-p100-kokkos",
+      "release": "22Jul2025_update6",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/p100/kokkos/sub_22Jul2025_update6_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "525fed2b6d21dd9d9d7466d00b119da6f5ebc77c996e97d3db430c56fc6c64b8"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6/p100/kokkos/sub_22Jul2025_update6_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "35d3ec00269f95db103360eaf8528e2ea682f165e80b8d6da2c1cd5ac24a473f"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-v100-gpu",
+      "release": "22Jul2025_update6",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/v100/gpu/sub_22Jul2025_update6_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "711fd45483a6e9ef83afc256a305986884c1da91090625e80d4b5aa48011504e"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6/v100/gpu/sub_22Jul2025_update6_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "8b6d01fcd9537a6d4be4d8132716a58118de0234b203e876be5311a59de919fd"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/22Jul2025_update6-v100-kokkos",
+      "release": "22Jul2025_update6",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/22Jul2025_update6/v100/kokkos/sub_22Jul2025_update6_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "2d847f088a5d07ef1dbd2e600a3ee296b48039f6f63173723bb6e04000b7d50e"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/22Jul2025_update6/v100/kokkos/sub_22Jul2025_update6_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "478bf32cb9c78ffec2b71534ce7b895181fe4b2dcb7d2943d3b0c5a7aeecdcdf"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/27May2021-conp2-8173m",
+      "release": "27May2021-conp2",
+      "hardware": "cpu",
+      "backend": "mpi",
+      "default": false,
+      "dependencies": [
+        "openmpi/5.0.10-cuda12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/27May2021-conp2/8173m/sub_lammps_conp2.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "9006587291fa11efce48e6902f4e442423a3af45a17918dbd185eb64ef4361b5"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/27May2021-conp2/8173m/sub_lammps_conp2.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "9006587291fa11efce48e6902f4e442423a3af45a17918dbd185eb64ef4361b5"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-8173m",
+      "release": "29Aug2024_update4",
+      "hardware": "cpu",
+      "backend": "mpi",
+      "default": false,
+      "dependencies": [
+        "oneapi/2024.2",
+        "plumed/2.9.4-oneapi2024.2"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4/8173m/sub_29Aug2024_update4_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "811d08c2ddee846c5219609b8ad2cd48b13540f4b0417e31316b3020c4dcd7dc"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4/8173m/sub_29Aug2024_update4_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "811d08c2ddee846c5219609b8ad2cd48b13540f4b0417e31316b3020c4dcd7dc"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.0rc0-source-p100-gpu",
+      "release": "29Aug2024_update4-deepmd-3.0.0rc0-source",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.0rc0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "408014c3a0054d5bd3f0d6de03a260a65063fda64a7c7dabc60e214ec0d19d02"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "3aeea2a27041174ecc4e3e2d94b1c0e5de7def4206ec2eb8ac42a745968bb23e"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.0rc0-source-p100-kokkos",
+      "release": "29Aug2024_update4-deepmd-3.0.0rc0-source",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.0rc0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "552444880cb4f5029718d0cc6729a9fa2c8f61e4a328cee7d5a20fb26d38aedb"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "f24c9d15db45a2a030153886de90e4dc4cb124a4d20bb757def8035263641c96"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.0rc0-source-v100-gpu",
+      "release": "29Aug2024_update4-deepmd-3.0.0rc0-source",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.0rc0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "ed4e9823f85a88d45b842bcba9159a162e174c6b74229f0715add8403c71f1e1"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "f7647a348b7123042b1f8067ae63a319fffaff107dc61b1d337d6bbd81c8c529"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.0rc0-source-v100-kokkos",
+      "release": "29Aug2024_update4-deepmd-3.0.0rc0-source",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.0rc0"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "ca611d23b0516b32bfb45e32ddfc2d3ce6ee263d6321268bbe095f1187e65076"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.0rc0-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "14a6ebfedfd868484538e54bf6c142877f57d1f16c74c394685eda4197ea9412"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.1-source-p100-gpu",
+      "release": "29Aug2024_update4-deepmd-3.0.1-source",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.1"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "808a8d76d3c0e6b15653464bd94da42b19477ccf20e540bbc4aa6f0a446f72b1"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "29e7f280def0dea838ae6f75725732a6bed834bf1ec76f42e2aeb0d43984eb48"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.1-source-p100-kokkos",
+      "release": "29Aug2024_update4-deepmd-3.0.1-source",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.1"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "a3fb2026f4b0388324551304470c435e6405e1ed7fed745584d8dedce23f1dff"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "db62d5feac40b4c277b936d648d5a92d67fa765ece0b163e4da121f71edbdd2e"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.1-source-v100-gpu",
+      "release": "29Aug2024_update4-deepmd-3.0.1-source",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.1"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "baf0591beb0a3db0fd541e99771d0518f3cbffc64f9973d7e52a12ee74844bf7"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "715ceb49560eaeb01df99ad42b93a30f457fb503483dba12adb955e0d9a51b09"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-deepmd-3.0.1-source-v100-kokkos",
+      "release": "29Aug2024_update4-deepmd-3.0.1-source",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-3.0.1"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "34a518d765d688ee3a315a9b6ba251ca2e4cddeb6104a8b9950a32d0a47d1174"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4-deepmd-3.0.1-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "12516c46c6a8b676488e8944db29aff4a717360eb782fa028cc3de08708753be"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-p100-gpu",
+      "release": "29Aug2024_update4",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4/p100/gpu/sub_29Aug2024_update4_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "3d6b70c3b29d3bb9e5aa042516c15d7f0319de6621c3acc5596ececb707c3e9d"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4/p100/gpu/sub_29Aug2024_update4_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "bf13bbb0ac71993b0eb9ef919741e2eec07c3b9d0c408b4eab636757ca9d1fb6"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-p100-kokkos",
+      "release": "29Aug2024_update4",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4/p100/kokkos/sub_29Aug2024_update4_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "67295c95baaa1b1e519066f7c2cac3849aca2e2ebac923e270dbb7c369f6ccc3"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4/p100/kokkos/sub_29Aug2024_update4_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "8e890f704fed9d0fec78d56a1c49136dd2874f6cad49257f48eec7e58b9b6b42"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-v100-gpu",
+      "release": "29Aug2024_update4",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4/v100/gpu/sub_29Aug2024_update4_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "c24191ed96a44544ba06495922a33692bc377f3ca667d0a983b5b891f756ac37"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4/v100/gpu/sub_29Aug2024_update4_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "3eacb7671f6a35f99db0de64c881cf4ff648e522fd1c2310d33379cc668bec50"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/29Aug2024_update4-v100-kokkos",
+      "release": "29Aug2024_update4",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/29Aug2024_update4/v100/kokkos/sub_29Aug2024_update4_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "ec7242d776641282626315a9fd189a2b2959db3b6abc56fdc0059634fe3b1a28"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/29Aug2024_update4/v100/kokkos/sub_29Aug2024_update4_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "c02913dd5fcda17c350918bb4632e9e1c3d9496385ec5ba7e4ab4b0687173e57"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/2Aug2023_update4-deepmd-2.2.11-source-p100-gpu",
+      "release": "2Aug2023_update4-deepmd-2.2.11-source",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-2.2.11"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "42ae79f4defc6a1815d33c38d7d4ae2b1b597629d18029d19dbd39458c71e64a"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/p100/gpu/sub_lammps_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "a500b3e132dac0629ba66773f0175a3653238f460e50aaf6464965f1a6a63835"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/2Aug2023_update4-deepmd-2.2.11-source-p100-kokkos",
+      "release": "2Aug2023_update4-deepmd-2.2.11-source",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-2.2.11"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "8d8486ab025bf97e4b8d45e664ef85f469c12dde0839dc65719f695a348a6a02"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/p100/kokkos/sub_lammps_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "053b0f5aff511e6f43c056ea85b6096203bfb0599e278f22ea343096fba84219"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/2Aug2023_update4-deepmd-2.2.11-source-v100-gpu",
+      "release": "2Aug2023_update4-deepmd-2.2.11-source",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-2.2.11"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "71888015630cdbc2099e065b00168138d21ae49222b1ea025a0016cda3e35bd8"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/v100/gpu/sub_lammps_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "5b2293656cb610b90788e79d4615b7b3d011e2c1df9ed284dd7e6a7a57df1c59"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/2Aug2023_update4-deepmd-2.2.11-source-v100-kokkos",
+      "release": "2Aug2023_update4-deepmd-2.2.11-source",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.5-deepmd-2.2.11"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "cde385797649857d5525f9336acad9fa44a77ae0d954bb2507dd3f258565adac"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/2Aug2023_update4-deepmd-2.2.11-plumed-2.9.5/v100/kokkos/sub_lammps_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "d93cf662f74b5b3c58aa1fd5eeb5f5272fbc83ddcb107218b0fd7af2fc4a75e1"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/30Sep2026-8173m",
+      "release": "30Sep2026",
+      "hardware": "cpu",
+      "backend": "mpi",
+      "default": false,
+      "dependencies": [
+        "oneapi/2024.2",
+        "plumed/2.9.4-oneapi2024.2"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/30Sep2026/8173m/sub_30Sep2026_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "99af4c015977d11a60e4284cad07dd1181e4d47ad10611bd191aedddb3b6f55e"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/30Sep2026/8173m/sub_30Sep2026_8173m.sh",
+            "partition": "cpu-8173m",
+            "gres": null,
+            "sha256": "99af4c015977d11a60e4284cad07dd1181e4d47ad10611bd191aedddb3b6f55e"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/30Sep2026-p100-gpu",
+      "release": "30Sep2026",
+      "hardware": "p100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/30Sep2026/p100/gpu/sub_30Sep2026_p100_gpu.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "f3ea100b96888c72c5f0d59f5b1a172fb72d7ce7383d68ee7c25a5d9bf752f09"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/30Sep2026/p100/gpu/sub_30Sep2026_p100_gpu.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "4b97f4c60b09c41241f28fb6f4604f873957d1c4c0dc737b61035ab31c2778d5"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/30Sep2026-p100-kokkos",
+      "release": "30Sep2026",
+      "hardware": "p100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/30Sep2026/p100/kokkos/sub_30Sep2026_p100_kokkos.sh",
+            "partition": "gpu-8p100-hs",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "9953d86b71d4a5c32052aa4a958de47f1de3570d943f8452eae26df33ecf14bd"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/30Sep2026/p100/kokkos/sub_30Sep2026_p100_kokkos.sh",
+            "partition": "gpu-8p100-tc",
+            "gres": "gpu:p100-16g:1",
+            "sha256": "fe5a47e5cbb09cdc97120a7686b9f5dddbfe7322fdaa67f86eb8ddebae9b3b23"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/30Sep2026-v100-gpu",
+      "release": "30Sep2026",
+      "hardware": "v100",
+      "backend": "gpu",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/30Sep2026/v100/gpu/sub_30Sep2026_v100_gpu.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "4e868f67ae14b5d372292b9f7633a3a830fce7b8f4352ff419f5aeb66cc0bac2"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/30Sep2026/v100/gpu/sub_30Sep2026_v100_gpu.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "a2f8bce74ce0a8285f122675d5b1f9b104eb68f06da7a98fa244735682fd41f6"
+          }
+        ]
+      }
+    },
+    {
+      "module": "lammps/30Sep2026-v100-kokkos",
+      "release": "30Sep2026",
+      "hardware": "v100",
+      "backend": "kokkos",
+      "default": false,
+      "dependencies": [
+        "plumed/2.9.4-gcc-openmpi5.0.10",
+        "cuda/12.8"
+      ],
+      "templates": {
+        "hs": [
+          {
+            "path": "hs_user/lammps/30Sep2026/v100/kokkos/sub_30Sep2026_v100_kokkos.sh",
+            "partition": "gpu-8v100-16g-hs",
+            "gres": "gpu:v100-16g:1",
+            "sha256": "8494e08d5600cd932a2c5f0f664b5e39c4f2ec0b76e58934d2aee380c67d3af5"
+          }
+        ],
+        "tc": [
+          {
+            "path": "tc_user/lammps/30Sep2026/v100/kokkos/sub_30Sep2026_v100_kokkos.sh",
+            "partition": "gpu-8v100-32g-tc",
+            "gres": "gpu:v100-32g:1",
+            "sha256": "ec358eaa8f3b7cf099f7cddde2dc8ed7ae234361322191a6bf80691ed905fc7c"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,12 +1,15 @@
 ---
 name: yskill
 description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
+metadata:
+  version: "1.0.0"
 ---
 
 # 鸢算科技 HPC 集群助手
 
 用中文按用户当前工作目录、实际输入、所持账号和可用软件版本回答。给出能在鸢算集群执行的操作、预期输出中该看什么、结果文件在哪里。以登录节点上的当前 module、yskit 模板、Slurm 分区和用户个人权限为执行依据。实测数据要保留软件版本、输入规模、资源数量与计时口径。
 
+- 首次使用、登录传文件、作业排队、费用与脚本报错，先读[常见问题与第一步检查](references/common-questions.md)。需要完整步骤、表格或截图时读[离线新用户快速上手](references/handbook/index.md)。
 - 询问账号、节点、CPU/GPU、分区、核时、存储、提交或排障，读 [集群使用](references/cluster.md)。
 - 询问“有什么软件、怎么用、在哪里运行”，按 [软件执行位置与功能](references/software.md) 区分轻量操作、计算和工具链，运行下方查询。给软件的完整模块名、入口命令、适用功能及用户类型对应的真实模板。在目录里运行 `yskit` 复制模板，先 `cat` 看全文，再用 `vim` 说明具体改哪几行。
 - 询问“我的输入怎样最快或最省”，先按下表打开对应软件的指南，用[共用试算与计时方法](references/benchmark.md)设计对照。先检查用户指定的输入文件和已有输出，列出少量有区分度的试算，给每组 MPI、每进程线程、卡数、程序参数、比较指标及预计核时。用户只问怎么做时提供方案。用户请实际测试时按已授权资源提交，记录作业号，依据有效试算报告最快或最省的配置。
@@ -29,6 +32,8 @@ description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 m
 
 ```bash
 Y=/etc/codex/skills/yskill
+python3 "$Y/scripts/lookup.py" --version
+python3 "$Y/scripts/guide.py" login --offline --headings
 python3 "$Y/scripts/lookup.py" software
 python3 "$Y/scripts/lookup.py" software cp2k --user-type hs --match 2026.2
 python3 "$Y/scripts/lookup.py" docs VASP KPAR
@@ -37,6 +42,6 @@ python3 "$Y/scripts/guide.py" vasp-cpu-parameters --headings
 python3 "$Y/scripts/guide.py" vasp-cpu-parameters --section 实际
 ```
 
-回答具体功能问题时打开对应官网正文。guide.py 可在登录节点读取整篇或指定章节，保留操作命令和示例输入的换行。按用户自己的文件解释关键输入行、启动方法、生成的文件和判读步骤，再给原文链接。不要原样执行教程里的占位符或覆盖用户已有文件。
+新手 7 篇优先从安装包读取；需要核对官网最新修订时加 `--online`。其他教程按需在线打开。guide.py 可在登录节点读取整篇或指定章节，保留操作命令和示例输入的换行。按用户自己的文件解释关键输入行、启动方法、生成的文件和判读步骤，再给原文链接。不要原样执行教程里的占位符或覆盖用户已有文件。
 
 先确认本人的使用权限。历史对照中的套餐节点、实验构建和管理员测试仅用于解释结果。以用户自己可访问的节点和配套模块复现，不把管理员直接 SSH 运行、私人数据、凭据或授权介质作为公共工作流。只核对用户指定的项目。已有实测能回答就引用。汇报“最佳”要限定在已测试的候选和当前输入。

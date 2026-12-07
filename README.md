@@ -2,6 +2,16 @@
 
 yskill 是面向鸢算科技 HPC 集群用户的 Codex 技能。用户可以用它选择软件、计算资源和提交脚本，也可以用自己的输入比较并行参数、耗时和核时消耗。
 
+## 下载和离线使用
+
+[下载最新版 yskill.zip](https://github.com/gino981209/yskill/releases/latest/download/yskill.zip) · [发行说明与 SHA-256](https://github.com/gino981209/yskill/releases/latest) · [官网使用说明](https://yuansuan.top/docs/yskit-guide/#yskill)
+
+解压后，将含有 `SKILL.md` 的整个 `yskill` 文件夹放入支持该格式的 AI 助手的技能目录，新开会话即可使用。也可以直接打开 Markdown 文件阅读。
+
+- [新用户快速上手](references/handbook/index.md)包含 7 篇完整文档及其配图，覆盖登录传文件、门户、计费、module、yskit、Slurm 和 Linux 常用命令。
+- [常见问题](references/common-questions.md)可按现象找到第一条检查命令，例如作业一直排队、核时提交被拒、Gaussian 换输入文件。
+- 在解压的技能目录运行 `python3 scripts/lookup.py --version` 查看发行版本。运行 `python3 scripts/guide.py login --offline --headings` 可列出文件传输指南的章节。
+
 ## 在集群上使用
 
 登录鸢算集群的 login01，运行以下命令启动公共 Codex。
@@ -40,6 +50,6 @@ codex
 | [scripts](scripts/) | 查找公共模块与 Slurm 模板、按章节读取官网文档、根据 NKPTS 生成 VASP 并行候选 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 中显示的技能名称和描述 |
 
-模块、提交模板及 Python 环境查询会读取鸢算集群的共享目录。官网文档标题检索和 VASP 候选生成可在装有 Python 3 的电脑上运行。查询在线教程正文需要访问鸢算官网。
+模块、提交模板及 Python 环境查询会读取鸢算集群的共享目录。官网文档标题检索和 VASP 候选生成可在装有 Python 3 的电脑上运行。新手专题的正文和配图可离线阅读。其余教程的完整正文从鸢算官网按需读取。
 
 [鸢算科技文档中心](https://yuansuan.top/docs/)

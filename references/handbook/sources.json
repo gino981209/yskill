@@ -1,0 +1,72 @@
+{
+  "documents": {
+    "cluster-usage-guide": {
+      "title": "账号类型与计算资源",
+      "url": "https://yuansuan.top/docs/cluster-usage-guide/",
+      "source_sha256": "ed155bf7c37127a8b6da78bc5d67827db630061a4038a1d56b736320231dbc51",
+      "updated": "2026-12-01"
+    },
+    "login": {
+      "title": "集群登录与文件传输",
+      "url": "https://yuansuan.top/docs/login/",
+      "source_sha256": "569d41b5ed23e5047f8ad68d0d878d818ee31519892b5b0ec53c0291fe101277",
+      "updated": "2026-12-01"
+    },
+    "hpc-login": {
+      "title": "HPC门户操作指南",
+      "url": "https://yuansuan.top/docs/hpc-login/",
+      "source_sha256": "41ef59b6ba765a140268691016c3b2abbcbfeb9144b28acf754e99475e6de431",
+      "updated": "2026-11-30"
+    },
+    "module": {
+      "title": "module使用指南",
+      "url": "https://yuansuan.top/docs/module/",
+      "source_sha256": "67e055d3d90d21d358177b6f6c3eadf69e0552e7e9d839c13d1cbaffc5c568af",
+      "updated": "2026-11-30"
+    },
+    "yskit-guide": {
+      "title": "yskit使用指南",
+      "url": "https://yuansuan.top/docs/yskit-guide/",
+      "source_sha256": "45f57104b55909ec3f2ab3ea708b14ba83efa32478bf096ddfdde5e250db7bed",
+      "updated": "2026-12-07"
+    },
+    "manage-work": {
+      "title": "slurm使用指南",
+      "url": "https://yuansuan.top/docs/manage-work/",
+      "source_sha256": "5efebbdbe2418fa94d465ed4531169506c41b56a849f0f2407e081819aa20bce",
+      "updated": "2026-11-30"
+    },
+    "linux-command": {
+      "title": "Linux常用基础命令",
+      "url": "https://yuansuan.top/docs/linux-command/",
+      "source_sha256": "32c3651c6117908650b058d456e2c295ceafbdb00011cc6e69449a7fc86c57af",
+      "updated": "2026-11-30"
+    }
+  },
+  "images": {
+    "/assets/guides/login/cluster-overview-cc05e052732e.png": "cc05e052732eba60c6cfe7ad6cb9bfa02052396d6a594be39c6c089256688b96",
+    "/assets/guides/login/01-download-286f638e1712.jpg": "286f638e17124dc4fff254ee3df54df80abd48d43cdc2bff8aa3b1dd7accbf15",
+    "/assets/guides/login/02-installer-edition-ea2a19987b32.jpg": "ea2a19987b32ddf28dead514ec3def4b208588338f46ae3cc0ecea277512185b",
+    "/assets/guides/login/03-extracted-files-9285633573bf.jpg": "9285633573bf902b861f8d5d769ff666523de23b6ded67efb18defaeb9a5cf13",
+    "/assets/guides/login/04-finish-f6976e423d5e.jpg": "f6976e423d5ed25a10fd5f01930e0b433b21553ac2ef0b81fdb56f8829ee144a",
+    "/assets/guides/login/05-session-cf62e4790dd6.jpg": "cf62e4790dd6e7e9f14b3bbefb8813b5f2111271ee48412ee7c995323b47892a",
+    "/assets/guides/login/06-ssh-c767f94ee409.jpg": "c767f94ee40900035893e5d1a0b2d4d0b06188629f85bd7ee1dc568d608bb875",
+    "/assets/guides/login/07-connection-af3324231a42.jpg": "af3324231a42007c9c5055ea18c233f545abc75eff180cca55213c3b9837cb1f",
+    "/assets/guides/login/08-browser-settings-f70cc29b874a.jpg": "f70cc29b874a2b345fa5afa53f9ca6d35ed4dcac490335b4b0368e51025e9486",
+    "/assets/guides/login/09-host-key-3d92bef8fa9f.jpg": "3d92bef8fa9f323de46e0f9f6acef4bdedfe82dc056847c384699a2ce6fc30ef",
+    "/assets/guides/login/10-remote-browser-f9007fe956a4.jpg": "f9007fe956a4d6c44472193a3007f444e6dc6b4097e992a9d7f65d5d340be670",
+    "/assets/guides/login/11-transfer-buttons-4fc9dd48615e.jpg": "4fc9dd48615e95ec992db869b6f1344bd5e4d392db4b585a460ccc03450198cd",
+    "/assets/guides/portal/01-login-d84bde2961f1.jpg": "d84bde2961f1786f5d72d877eb945882a624c0447a65c9d492acccde7d76a9e3",
+    "/assets/guides/portal/02-dashboard-6d9dddd436d3.jpg": "6d9dddd436d3ab7646cf57f1925bc41c0b7c92f8d0777c315b79c4f4be7ee6ce",
+    "/assets/guides/portal/03-user-information-7b6377d92716.jpg": "7b6377d92716119acac7ecf47a6586f0b55c74b724347cb9e230bb88712226e6",
+    "/assets/guides/portal/04-billing-overview-8e376ab388d3.jpg": "8e376ab388d3d4b8b344628e5ebd5fc9d3a9a63e6fc5fee068386da88886df9f",
+    "/assets/guides/portal/05-billing-details-85da97cc1072.jpg": "85da97cc107271ec7e2e2dc97ea6582441e5bfad93eab33bdd6755aac6b70684",
+    "/assets/guides/portal/06-web-shell-63df2ed19793.jpg": "63df2ed197932660e2b35c956725f3fe3b84d51a1447e58b43543c0ca343a534",
+    "/assets/guides/portal/07-files-1ce61e7da955.jpg": "1ce61e7da955ef497dbb87b6d377e96c7e83e3bcaab4ddbc57c49d9124583c54",
+    "/assets/guides/portal/08-upload-conflict-9b3ad94e84b1.jpg": "9b3ad94e84b17e9024f078dabbbe3e14e7795d7da1c232038f877147239f4b48",
+    "/assets/guides/portal/09-editor-d5208dc1a35c.jpg": "d5208dc1a35c629b878917f6881c9f1a5881ae3f2d69d83823264ea9bd70ff58",
+    "/assets/guides/portal/10-zip-download-ca9960c91e85.jpg": "ca9960c91e85ce25404e2351a7cb2d7a9583ef267c217d040afb1f97249a6975",
+    "/assets/contact/support-work-7ca785b9bbdc.png": "7ca785b9bbdcd2da054ba21f6b07a8ef7f7414c2424d591e5f2473f191ee07ea",
+    "/assets/contact/support-personal-203172d342cd.png": "203172d342cdffda8f11f44f06d692736f7ec2a2408344a6f3de6c63c40836aa"
+  }
+}

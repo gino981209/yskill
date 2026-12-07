@@ -1,5 +1,13 @@
 # LAMMPS 并行试算
 
+先问用户采用哪种势或功能、用什么硬件、属于核时还是套餐。在技能目录离线运行下例即可查到与集群 `yskit lammps-select` 同源的模块、分区、脚本和实测范围。省略参数可列场景。将 `eam` 换为 `tersoff`、`water`、`deepmd`、`deepmd-kk`、`conp2`、`plumed` 或 `all`。硬件用 `cpu/p100/v100`，账户用 `hs/tc`。完整数据见[构建与模板表](lammps-builds.json)。回到集群可从 LAMMPS 菜单的「按势函数和硬件选脚本」复制。
+
+```bash
+python3 scripts/lammps_select.py --case eam --hardware p100 --account hs
+```
+
+先看返回结果中的实测版本、显存型号和模型格式，再给出推荐。对没有收录的势，查官网指南或目标构建支持的具体样式。全量构建表中的一个模板只能说明该模块有提交入口。
+
 先读 in.lammps（或脚本 INPUT）中的 units、atom_style、pair_style、kspace_style、势文件和 fixes，核对所选构建是否支持。常规 GPU 包、KOKKOS 以及 LAMMPS-DeePMD、PLUMED 集成版本分开选。用同一个平衡结构或 restart，固定步数、截断、热浴、输出间隔，至少覆盖若干邻居重建周期。CPU 有 OpenMP 样式时可试 56×1、28×2、14×4，同时检查 OMP_NUM_THREADS 和 -sf omp/-pk omp。没有线程加速的样式优先试 MPI。
 
 | 对照 | Slurm 分配 | 程序中要改的设置 |

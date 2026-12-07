@@ -149,6 +149,8 @@ def iter_header(handle):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    version = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["version"]
+    parser.add_argument("--version", action="version", version="yskill " + version)
     sub = parser.add_subparsers(required=True)
     p = sub.add_parser("software")
     p.add_argument("family", nargs="?")
