@@ -19,6 +19,7 @@ vaspkit
 
 | 软件 | 用于什么 | 在哪里执行 |
 |---|---|---|
+| [RASPA3、raspalib](raspa3.md) | MOF、沸石等多孔材料的吸附，蒙特卡洛采样 | 登录节点准备输入和读取结果，计算用 yskit 的单节点 CPU 模板提交 |
 | [VASP](vasp.md)、[QE](qe.md)、[ABACUS](abacus.md)、[CP2K](cp2k.md) | 周期电子结构、SCF、弛豫、能带、响应。QE 区别 pw.x、ph.x、neb.x 等组件，ABACUS 区别 PW 与 LCAO。VASP 普通、VTST、溶剂、HDF5 等按实际版本/架构选 | 计算用所选 CPU/GPU 的 Slurm 模板 |
 | GPAW、SIESTA | GPAW 实空间/LCAO/PW。SIESTA 的局域轨道、电极与 TranSIESTA/TBtrans | 选已部署的 8173M CPU 构建，MPI 或 MPI+OpenMP 以模板为准 |
 | [Gaussian](gaussian.md)、[ORCA](orca.md)、[REST](rest.md)、xTB、CREST、Molclus | 分子量化、构象及团簇搜索。REST 读 ctrl.in，Molclus 可以调用 xTB 等后端 | 计算走 Slurm。Gaussian 先在 yskit 选“安装到个人目录”，个人 CPU 模板使用节点本地 scratch。不能假设存在公共 Gaussian module。REST 的 num_threads 与每任务 CPU 数匹配。ORCA 调用模板中配置的程序，让 ORCA 自行管理并行 |

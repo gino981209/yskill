@@ -1,8 +1,8 @@
 {
   "name": "yskill",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "files": {
-    "SKILL.md": "2b1b527f9e5b1425e205ba1f727d2549b67e97f5c1362080e74eead9573544a2",
+    "SKILL.md": "4dd27b012a2e452364cac84d7c23ff7b766a879f288baac9e2b7a47cd16a7040",
     "agents/openai.yaml": "c0346c80aedaf083fd02e81a852b7499ab8226144d56f9681feb8bf748f89aba",
     "references/abacus.md": "58fd022b95865db92485af03cb1adcb6ff04a48c87a4f574b0b33ffc5f8709e4",
     "references/alamode.md": "85698cf152f6dbeddb66ea17b036fff3e9f14e134c6ba7867147af69a4de8591",
@@ -61,18 +61,19 @@
     "references/orca.md": "56ebd807086237150c7058480664f4eb6837a32b3776a81bd6adf741c478c830",
     "references/phono3py.md": "92d216efaa65c8814ae7c957e1318294f38ba50e7be41537f6c13f7b8b55148a",
     "references/phonopy.md": "e6bd82a3031535321e60c9844d2ec6e7a3de72a4e9301c3cdbd522784d6acfca",
-    "references/qe.md": "b4ea905d7c568be8b5d35d3c083713fde65b65844ebcbd2372ff268ccb530259",
+    "references/qe.md": "60a1f9a6533ccaa235f4a5316f9e58770b1c7165482313193b879f7ac6f32584",
+    "references/raspa3.md": "f08231fc6ad8ce28f63a81d214f0f1a86d6865e4b27b41389a70b929a0effbf0",
     "references/rest.md": "81017cc58f4a362b286de4b854b4406af11819445e186032c0e2dcfcc3732fd3",
     "references/shengbte.md": "c961e5ea7b83972d0ae83a70b422dab9728364a2bf7255b0e6756799f63eb035",
-    "references/software.md": "69b6f90809d877affe29ea38827fe4383d6ca09078f848848883d202c6b07b30",
+    "references/software.md": "1a6ae954eeb18743df53072bd666f41b84e3735ed813d2f6a85969c793813b92",
     "references/thirdorder.md": "7abfd63067e84f0eb29eac117fc4681a5f9a60dba554ccceb726fbf933e366c2",
-    "references/vasp.md": "591df9dfd9b6e10155db152bb56b81242b5116b43dd7d351c6b662a823a2ef7b",
+    "references/vasp.md": "24d525894da30f443b6bcbee4349cfc021641a91d2dc1c301074ecade37c9534",
     "references/vaspkit.md": "14e463c2532105e1586818249e12030735bb416547ce3a70198105e351cb3830",
     "references/wannier90.md": "b3549f6d593e5eb4e1a8773b44efc4c9887eaf19df0fc79762a372a6f70cc6a3",
     "references/wanniertools.md": "ec5fc2c797f616e90abb0752da198fea67dd50b528ea581e809825de845ec7bb",
     "scripts/guide.py": "ff6e86f3a8965ee5ab11fcecf94e491fb4a755b9a8733d0b33421af28e82ce75",
     "scripts/lammps_select.py": "c1b98b12260a4bebac672046548bf9bd346e491f256bfc67a06d512338a6b8a6",
-    "scripts/lookup.py": "2c5fb071b2be51cc50f317df3a36cc66f172f012a2b7618c08d2e36a89f7e3d7",
+    "scripts/lookup.py": "327b5e671e0ecfc5da354713314b7051d4f4d8b9b4f1809f08176898208a4755",
     "scripts/vasp_plan.py": "74cb6cd7db4b2cdfb54c4f014072eb1ef3a3f72bb1d074f678342b81661b77a9"
   }
 }

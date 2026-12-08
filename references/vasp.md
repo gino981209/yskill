@@ -6,7 +6,22 @@
 
 6.6.1 的 8173M 普通版模板启动 56 MPI × 1 线程。普通单体系纯 MPI 的进程数 = KPAR × NCORE × 带并行组数。组内进程数应能被 NCORE 整除。NCORE 指几个 MPI 进程共同处理一个轨道，OpenMP 线程数另算。删除旧 NPAR，避免覆盖预期 NCORE。Γ 单点固定 KPAR=1，可试 NCORE=4、7、14。多 k 点先固定一个共同合法的 NCORE 比 KPAR=1、2、4，然后在较快的 KPAR 下调 NCORE。例如 56 MPI、KPAR=4 时组内 14 进程，可试 2、7、14。KPAR 不超过实际 k 点且整除 MPI 数。不能均分 k 点时比较实际时间，尤其在 k 点很多时。IMAGES（如 NEB）、杂化泛函、GW 等先按算法及每图像资源核对，不能直接套普通单体系候选。使用 OpenMP 构建时 VASP 的 NCORE 行为不同，单独测试。[本集群六种规模 CPU 扫描](https://yuansuan.top/docs/vasp-cpu-parameters/) · [VASP NCORE](https://vasp.at/wiki/NCORE)
 
-## GPU
+## CP-VASP 恒电势 GPU 版
+
+6.4.2 的 CP-VASP v2 OpenACC r3 使用经典 VASPsol。VASP 6.3.2 的 CPU CP-VASP 使用 VASPsol++，两套溶剂模型的输入和电势参照需要分别确定。
+
+| 用户类型 | P100 | V100 |
+|---|---|---|
+| 核时 | `gpu-8p100-hs`，`--gres=gpu:p100-16g:1` | `gpu-8v100-16g-hs`，`--gres=gpu:v100-16g:1` |
+| 套餐 | `gpu-8p100-tc`，`--gres=gpu:p100-16g:1` | `gpu-8v100-32g-tc`，`--gres=gpu:v100-32g:1` |
+
+P100 用 `vasp/6.4.2-p100-cpvasp`，V100 用 `vasp/6.4.2-v100-cpvasp`。在算例目录用 yskit 选择「第一性原理计算 → VASP → 6.4.2 → 复制 Slurm 脚本 → 用户类型 → CP-VASP → p100 或 v100」。用 `cat sub_cpvasp_6.4.2_v100.sh` 查看 V100 脚本，再用 `sbatch sub_cpvasp_6.4.2_v100.sh` 提交。P100 脚本是 `sub_cpvasp_6.4.2_p100.sh`。
+
+保留模板的单节点、单卡、1 MPI 进程与 1 线程，程序为 `vasp_std`。这套配置用 `KPAR=1`、`NCORE=1`。实际计算时查看 INCAR 中的 `LSOL`、`LCEP`、`NESCHEME`、`TARGETMU` 和 `FERMICONVERGE`。经典溶剂恒电势用 `LSOL=.TRUE.`、`LCEP=.TRUE.`，`TARGETMU` 由本人体系标定。在输出的 `CPM-ion` 核对更新后的电子数、修正化学势和目标值。修正化学势的参照为 `E-fermi + FERMI_SHIFT`，`CPM-ion` 已经给出修正值。
+
+P100 与 V100 16 GB 的单卡静态和短程动力学已有实测。V100 32 GB 套餐使用同一 V100 构建及对应的套餐分区模板。下面的多卡调参方法适用于经过多卡验证的 VASP 构建，CP-VASP 6.4.2 的公共模板按上面单卡设置使用。
+
+## GPU 调参
 
 单节点每卡 1 个 MPI 进程，--ntasks 与 --gres 的卡数同改，保留该版本启动器和绑核方式。NCORE=1，清除 NPAR。Γ 单点固定 KPAR=1。选择支持对应方法的可执行文件，不能仅凭 NKPTS=1 将非 Γ 点改用 vasp_gam。多 k 点固定 NSIM=32 比较合法 KPAR，再分别在前两组试 NSIM=8、16、32、64。NSIM 改变批处理和显存用量，遇到显存不足先缩小 NSIM 并记录。先单卡，再视规模、订购上限与预算试 2、4 卡。P100 与 V100 分别测。固定物理参数，检查实际 NBANDS 有无因并行分组被程序补齐。[本集群 GPU 参数扫描](https://yuansuan.top/docs/vasp-gpu-parameters/) · [VASP KPAR](https://vasp.at/wiki/KPAR) · [VASP NSIM](https://vasp.at/wiki/NSIM)
 

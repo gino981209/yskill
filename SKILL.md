@@ -2,7 +2,7 @@
 name: yskill
 description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.3"
 ---
 
 # 鸢算科技 HPC 集群助手
@@ -17,10 +17,13 @@ metadata:
 
 ## 按软件查调优方法
 
+问 CP-VASP、恒电势或经典 VASPsol 的 GPU 提交时，先看 [CP-VASP 恒电势 GPU 版](references/vasp.md#cp-vasp-恒电势-gpu-版)，并查询当前模板。
+
 | 计算内容 | 软件指南 |
 |---|---|
 | 电子结构 | [VASP](references/vasp.md)、[CP2K](references/cp2k.md)、[ABACUS](references/abacus.md)、[QE（Quantum ESPRESSO）](references/qe.md) |
 | 分子动力学 | [LAMMPS](references/lammps.md)、[GROMACS](references/gromacs.md)、[GPUMD](references/gpumd.md) |
+| 多孔材料吸附、甲烷等温线 | [RASPA3 与 raspalib](references/raspa3.md) |
 | 量子化学 | [Gaussian](references/gaussian.md)、[ORCA](references/orca.md)、[REST](references/rest.md) |
 | 机器学习势与结构生成 | [DeePMD-kit](references/deepmd-kit.md)、[DP-GEN](references/dpgen.md)、[MACE](references/mace.md)、[Calorine](references/calorine.md)、[MatterSim](references/mattersim.md)、[MatterGen](references/mattergen.md) |
 | 声子与热输运 | [Phonopy](references/phonopy.md)、[phono3py](references/phono3py.md)、[ALAMODE](references/alamode.md)、[thirdorder](references/thirdorder.md)、[ShengBTE](references/shengbte.md) |
@@ -36,6 +39,8 @@ python3 "$Y/scripts/lookup.py" --version
 python3 "$Y/scripts/guide.py" login --offline --headings
 python3 "$Y/scripts/lookup.py" software
 python3 "$Y/scripts/lookup.py" software cp2k --user-type hs --match 2026.2
+python3 "$Y/scripts/lookup.py" software cpvasp --user-type hs --match 6.4.2
+python3 "$Y/scripts/lookup.py" software qe --match 8.0dev-dmqe
 python3 "$Y/scripts/lookup.py" docs VASP KPAR
 python3 "$Y/scripts/lookup.py" docs GROMACS PME
 python3 "$Y/scripts/guide.py" vasp-cpu-parameters --headings

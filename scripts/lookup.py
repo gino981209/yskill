@@ -14,7 +14,8 @@ TEMPLATES = Path("/public/slurm_scripts")
 ENVS = Path("/public/toolkit/miniconda3/envs")
 ALIASES = {"quantum espresso": "qe", "quantum-espresso": "qe", "ms": "materials-studio",
            "materials studio": "materials-studio", "deepmd": "deepmd-kit", "multiwfn": "multiwfn_nogui",
-           "gmx": "gromacs", "g16": "gaussian", "vtst": "vtstscripts"}
+           "gmx": "gromacs", "g16": "gaussian", "vtst": "vtstscripts", "raspalib": "raspa3"}
+CP_VASP_NAMES = {"cp-vasp", "cpvasp", "cp vasp"}
 
 
 def count(value):
@@ -59,12 +60,13 @@ def software(args):
         print("其他入口", "、".join(extra))
         return
     raw = args.family.casefold()
-    family = ALIASES.get(raw, raw)
+    cp_vasp = raw in CP_VASP_NAMES
+    family = "vasp" if cp_vasp else ALIASES.get(raw, raw)
     if family not in families:
         raise SystemExit("未找到该公共软件入口。Python 库可用 env 包名查询，功能可用 docs 关键词查询。")
-    needle = args.match.casefold()
+    terms = (args.match.casefold(), "cpvasp") if cp_vasp else (args.match.casefold(),)
     modnames = [name for group in groups.values() if family in group
-                for name in modules(group[family]) if needle in name.casefold()]
+                for name in modules(group[family]) if all(term in name.casefold() for term in terms)]
     print(f"{family} 的匹配模块（{len(modnames)}）")
     show_limited(modnames, args.limit)
     if family == "gaussian":
@@ -79,7 +81,7 @@ def software(args):
         paths = slurm_scripts(group[family]) if family in group else []
         result = []
         for p in paths:
-            if needle not in str(p.relative_to(TEMPLATES)).casefold():
+            if not all(term in str(p.relative_to(TEMPLATES)).casefold() for term in terms):
                 continue
             body = p.read_text(encoding="utf-8", errors="replace")
             partition = re.search(r"^\s*#SBATCH\s+(?:--partition[=\s]+|-p\s*)([^\s#]+)", body, re.M)
@@ -116,7 +118,12 @@ def env(args):
         raise SystemExit("请输入一个有效的包名。")
     package = canonical(args.package)
     found = False
-    for prefix in directories(ENVS).values():
+    prefixes = list(directories(ENVS).values())
+    if package in {"raspa3", "raspalib"}:
+        app = Path("/public/software/raspa3")
+        if app.is_dir():
+            prefixes.extend(p for p in directories(app).values() if (p / "conda-meta").is_dir())
+    for prefix in prefixes:
         versions = set()
         for p in (prefix / "conda-meta").glob("*.json"):
             if not canonical(p.name).startswith(package + "-"):

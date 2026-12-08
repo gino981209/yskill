@@ -29,7 +29,7 @@ codex
 
 ## 按软件查调优方法
 
-[软件指南索引](SKILL.md)覆盖 27 款软件，可按名称直接打开。例如：
+[软件指南索引](SKILL.md)覆盖 28 款软件，可按名称直接打开。例如：
 
 | 我的算例 | 对应指南 |
 |---|---|
@@ -38,6 +38,7 @@ codex
 | 四张 P100 跑 CP2K，MPI 进程和 OpenMP 线程怎么配？ | [CP2K](references/cp2k.md) |
 | 一张 GPU 跑多个 LAMMPS 进程，脚本里的卡数怎么写？ | [LAMMPS](references/lammps.md) |
 | 只有 md.tpr，怎么比较 GROMACS 的两种 MPI 布局？ | [GROMACS](references/gromacs.md) |
+| 怎么用 RASPA3 提交甲烷吸附算例并读取平均吸附量？ | [RASPA3](references/raspa3.md) |
 
 各软件共用的对照试算、核时比较、吞吐统计与绘图示例在[试算与计时方法](references/benchmark.md)。
 
