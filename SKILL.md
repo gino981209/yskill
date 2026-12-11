@@ -2,7 +2,7 @@
 name: yskill
 description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
 metadata:
-  version: "1.0.3"
+  version: "1.0.5"
 ---
 
 # 鸢算科技 HPC 集群助手

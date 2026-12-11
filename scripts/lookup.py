@@ -67,8 +67,14 @@ def software(args):
     terms = (args.match.casefold(), "cpvasp") if cp_vasp else (args.match.casefold(),)
     modnames = [name for group in groups.values() if family in group
                 for name in modules(group[family]) if all(term in name.casefold() for term in terms)]
+    def legacy_deepmd(name):
+        return "3.2.0-offline" in name or "deepmd-3.2.0-plumed-2.9.4" in name
+
+    modnames.sort(key=legacy_deepmd)
     print(f"{family} 的匹配模块（{len(modnames)}）")
     show_limited(modnames, args.limit)
+    if family in {"deepmd-kit", "lammps"} and any("3.2.0" in name for name in modnames):
+        print("  DeePMD 3.2.0 离线版计划删除，日期待定。新作业用 deepmd-kit/3.2.0 或名称含 deepmd-3.2.0-source 的 LAMMPS。")
     if family == "gaussian":
         print("  Gaussian 通过 yskit → Gaussian → 安装到个人目录，然后使用个人 CPU 提交脚本。")
     if family == "yskit":
@@ -86,6 +92,7 @@ def software(args):
             body = p.read_text(encoding="utf-8", errors="replace")
             partition = re.search(r"^\s*#SBATCH\s+(?:--partition[=\s]+|-p\s*)([^\s#]+)", body, re.M)
             result.append(f"{partition[1] if partition else '见脚本'}  {p}")
+        result.sort(key=legacy_deepmd)
         print(f"{'核时用户' if tier == 'hs' else '套餐用户'}匹配模板（{len(result)}）")
         show_limited(result, args.limit)
         if not result:

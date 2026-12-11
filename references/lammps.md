@@ -6,6 +6,8 @@
 python3 scripts/lammps_select.py --case eam --hardware p100 --account hs
 ```
 
+DeePMD 3.2.0 的新算例选 `deepmd-3.2.0-source` 系列。旧 PLUMED 2.9.4 组合依赖计划删除的离线安装，迁移步骤见 [DeePMD-kit](deepmd-kit.md)。
+
 先看返回结果中的实测版本、显存型号和模型格式，再给出推荐。对没有收录的势，查官网指南或目标构建支持的具体样式。全量构建表中的一个模板只能说明该模块有提交入口。
 
 先读 in.lammps（或脚本 INPUT）中的 units、atom_style、pair_style、kspace_style、势文件和 fixes，核对所选构建是否支持。常规 GPU 包、KOKKOS 以及 LAMMPS-DeePMD、PLUMED 集成版本分开选。用同一个平衡结构或 restart，固定步数、截断、热浴、输出间隔，至少覆盖若干邻居重建周期。CPU 有 OpenMP 样式时可试 56×1、28×2、14×4，同时检查 OMP_NUM_THREADS 和 -sf omp/-pk omp。没有线程加速的样式优先试 MPI。

@@ -6,6 +6,7 @@
 | 我能用哪个 GPU 分区？ | 运行 `yskit status`，先看用户类型，再核对账户余额或套餐的型号、卡数和有效期。核时 GPU 用对应 hs 分区，套餐 GPU 用本人有效订阅对应的 tc 分区；套餐用户也可用有余额的账户提交 CPU 作业。 | [账号类型与计算资源](handbook/cluster-usage-guide.md) |
 | 我的作业为什么一直排队？ | 先用下方命令查本人作业的分区和等待原因。若显示 `Priority`，看调度优先级；`Resources` 表示请求暂时无法分配；`QOSMaxJobsPerUserLimit` 提示核对本人正在运行的作业数。cpu-8173m 每用户最多同时运行 10 个。套餐还要分别核对所购卡数、已用卡数与分区空闲资源。 | [Slurm 查询与排错](handbook/manage-work.md) |
 | 我还有余额，为什么提交被拒？欠费会停哪些作业？ | 若提交时直接报错，先读提交错误，再用 `yskit status` 核对这次指定的 Slurm 账户。对该账户，余额 ≤0 时禁止新核时作业并取消核时排队作业，余额 ≤−2000 时取消运行中的核时作业。套餐 GPU 单独按订阅判断。 | [账户及计费规则](handbook/cluster-usage-guide.md) · [门户账单截图](handbook/hpc-login.md) |
+| GPU 套餐到期时，正在运行的作业也会被取消吗？ | 用 `yskit status` 检查本人在该分区是否还有有效套餐。最后一份到期后，该分区禁止提交新作业，系统每分钟检查并取消本人在该分区排队和运行中的作业。若同分区还有有效套餐，作业可继续运行或排队。 | [套餐到期规则](handbook/cluster-usage-guide.md#套餐到期以及另外使用-cpu) |
 | CPU 只申请 8 核，为什么扣了 56 核时？ | 核对实际占了几台 8173M 节点和多久。整节点占用一小时为 56 核时，排队时间不收费。在门户消费记录中用作业号找该作业总扣费。 | [计费公式](handbook/cluster-usage-guide.md) · [消费账单](handbook/hpc-login.md) |
 | Gaussian 怎么把输入换成 water.gjf？ | 完成个人安装，进入算例目录。下面是可直接照用的两种提交方法，二选一。 | [yskit 的 Gaussian 安装入口](handbook/yskit-guide.md) · [Gaussian 运行与调优](gaussian.md) |
 | LAMMPS 用哪份脚本？ | 在算例目录运行 `yskit lammps-select`，按势函数或功能、硬件、用户类型选取。检查证据中的卡型、显存和版本；下载到本机的技能也可查询同一版选型表。 | [LAMMPS 构建与选型](lammps.md) |

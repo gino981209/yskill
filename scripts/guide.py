@@ -72,6 +72,12 @@ def markdown_sections(path):
             if heading:
                 sections.append((len(heading[1]), heading[2], []))
                 continue
+            # Some handbook sections use HTML headings to preserve the website's anchors.
+            html_heading = re.fullmatch(r'\s*<h([1-6])\b[^>]*>(.*?)</h\1>\s*', line, re.I)
+            if html_heading:
+                title = unescape(re.sub(r"<[^>]+>", "", html_heading[2])).strip()
+                sections.append((int(html_heading[1]), title, []))
+                continue
         if not sections:
             sections.append((0, "", []))
         sections[-1][2].append(line)

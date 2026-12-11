@@ -3,8 +3,8 @@
     "cluster-usage-guide": {
       "title": "账号类型与计算资源",
       "url": "https://yuansuan.top/docs/cluster-usage-guide/",
-      "source_sha256": "ed155bf7c37127a8b6da78bc5d67827db630061a4038a1d56b736320231dbc51",
-      "updated": "2026-12-01"
+      "source_sha256": "ca7256bb502e03906bbec285afbadd9bb666c5799dafd5a9c83f892ad17a1a01",
+      "updated": "2026-12-07"
     },
     "login": {
       "title": "集群登录与文件传输",
