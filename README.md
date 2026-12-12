@@ -8,7 +8,7 @@ yskill 是面向鸢算科技 HPC 集群用户的 Codex 技能。用户可以用�
 
 解压后，将含有 `SKILL.md` 的整个 `yskill` 文件夹放入支持该格式的 AI 助手的技能目录，新开会话即可使用。也可以直接打开 Markdown 文件阅读。
 
-- [新用户快速上手](references/handbook/index.md)包含 7 篇完整文档及其配图，覆盖登录传文件、门户、计费、module、yskit、Slurm 和 Linux 常用命令。
+- [新用户快速上手](references/handbook/index.md)包含 8 篇完整文档及其配图，覆盖登录传文件、门户、计费、module、yskit、Slurm、Linux 常用命令和 AI Agent 辅助科研。
 - [常见问题](references/common-questions.md)可按现象找到第一条检查命令，例如作业一直排队、核时提交被拒、Gaussian 换输入文件。
 - 在解压的技能目录运行 `python3 scripts/lookup.py --version` 查看发行版本。运行 `python3 scripts/guide.py login --offline --headings` 可列出文件传输指南的章节。
 
@@ -21,7 +21,7 @@ module load codex
 codex
 ```
 
-在 Codex 对话中输入问题，例如：
+在 Codex 对话中可以这样提问。
 
 - `$yskill 我是套餐用户，有 4 张 P100，怎么从 yskit 复制适用的 CP2K 脚本？`
 - `$yskill 读取当前目录的 VASP OUTCAR，给我 56 核 CPU 的 KPAR、NCORE 试算方案。`
@@ -29,10 +29,12 @@ codex
 
 ## 按软件查调优方法
 
-[软件指南索引](SKILL.md)覆盖 28 款软件，可按名称直接打开。例如：
+[软件指南索引](SKILL.md)覆盖 29 款软件，可按名称直接打开。
 
 | 我的算例 | 对应指南 |
 |---|---|
+| 为什么 DFTB+ 申请 56 核却只启动了 1 个进程？ | [Materials Studio](references/materials-studio.md) |
+| 如何区分串行入口、多线程和 MPI 脚本？ | [CPU 模板与实际并行度](references/benchmark.md#cpu-模板与实际并行度) |
 | VASP 怎么用自己的 k 点测试 KPAR、NCORE 或 NSIM？ | [VASP](references/vasp.md) |
 | ABACUS 的 PW、LCAO 在 CPU 和 V100 上怎么选？ | [ABACUS](references/abacus.md) |
 | 四张 P100 跑 CP2K，MPI 进程和 OpenMP 线程怎么配？ | [CP2K](references/cp2k.md) |

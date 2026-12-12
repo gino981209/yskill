@@ -7,6 +7,15 @@
 5. **记录并作图。** 每次记 case、程序版本、节点类型、节点数、MPI、线程、卡数、参数、Slurm 作业号、退出状态、耗时/吞吐、步数和最基本的物理一致性（能量/力、温度等）。分别记录 sacct 的 Elapsed 与软件原生时间。作业内多组测量按各自计时，不能给每组重复套整个作业时长。固定相同工作量时，加速比 = 基线秒数 / 候选秒数，或候选吞吐 / 基线吞吐。相对并行效率 = 加速比 / 资源倍数。CPU 整节点与 GPU 单卡之间直接比较时间及核时。套餐 GPU 写卡·小时，核时计费表见集群使用指南。
 6. **报告可复现的建议。** 给实际测试表，列最快与最低成本两组，标记失败/缺测，随结论给出可复制的脚本和输入改动。曲线接近、时间极短、仅一次或不同精度时，说明能分辨到什么程度。保留可复查输出。
 
+## CPU 模板与实际并行度
+
+`cpu-8173m` 按整节点每小时 56 核时计费。分配的核数、实际进程数和程序花在计算上的时间要分开看。在 login01 运行 `python3 /etc/codex/skills/yskill/scripts/lookup.py software wannier90 --user-type hs --cpu-layout` 查看模板，套餐用户改用 `tc`。查询的是公共模板，用户目录里的旧脚本可能不同。
+
+1. 用 `cat` 查看用户实际提交的脚本。核对 `--ntasks` 或 `--ntasks-per-node`、`--cpus-per-task` 和启动行。1×56 可能是多线程，56×1 可能是 MPI。仅看 `sacct` 的 AllocCPUS 无法判断实际并行度。
+2. 对照启动器如何使用 `SLURM_NTASKS`、`SLURM_CPUS_PER_TASK`。有的程序还依赖输入中的设置，如 Gaussian 的 `%NProcShared`、ORCA 的 `%pal nprocs` 和 REST 的 `num_threads`。AMSET 等外层多进程程序可限制每个进程的数学库线程为 1，避免嵌套并行。
+3. 若脚本明确标注“串行入口”，先查同版本、同功能是否有 MPI 入口。例如 Wannier90 4.0.3 与 VASPBERRY 1.6.3 各有串行和并行选择。Hefei-NAMD 的 MPI 入口涉及不同版本，先确认算法。PLUMED 独立 driver 与 LAMMPS 联动的配置不同。给单进程程序套上 56 个 MPI 进程可能重复写同一文件。
+4. [VASPKIT](vaspkit.md)、[Bader](bader.md)、[ASE](ase.md) 等可用各自的输入比较独立目录批处理。先按 1、2、4 个并发任务比较整批吞吐、内存与读写。核对每份输出。单个输入优先看程序日志里的进程、线程和墙时。对照 [RASPA3](raspa3.md)、[MatterSim](mattersim.md) 和 [MS](materials-studio.md) 的实测限制再选参数。
+
 ## 批量输入、模型推理和多阶段流程
 
 - **独立输入**。在同一台已分配的 CPU 节点上，用同一批输入对比 1 和 4 个单进程 worker。每份输入有独立目录，限制每个子进程的 BLAS/OMP 线程，记录整批墙时与成功份数/秒。单个体系的耗时另记。[批处理实测](https://yuansuan.top/docs/compute-bench-batch/)

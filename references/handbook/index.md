@@ -9,6 +9,7 @@
 5. [yskit使用指南](yskit-guide.md)
 6. [slurm使用指南](manage-work.md)
 7. [Linux常用基础命令](linux-command.md)
+8. [在鸢算科技HPC集群使用AI Agent辅助科研](hpc-ai-agent-research.md)
 
 ## 技术支持
 

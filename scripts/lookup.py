@@ -15,6 +15,10 @@ ENVS = Path("/public/toolkit/miniconda3/envs")
 ALIASES = {"quantum espresso": "qe", "quantum-espresso": "qe", "ms": "materials-studio",
            "materials studio": "materials-studio", "deepmd": "deepmd-kit", "multiwfn": "multiwfn_nogui",
            "gmx": "gromacs", "g16": "gaussian", "vtst": "vtstscripts", "raspalib": "raspa3"}
+MS_ENGINES = {key: key for key in ("amorphouscell", "cantera", "castep", "dftb", "dftbpara",
+                                  "dmol3", "forcite", "gulp", "kinetix", "materialsscript",
+                                  "mesodyn", "onetep", "qmera", "vamp")}
+MS_ENGINES.update({"dmol³": "dmol3", "dftb+": "dftb", "materials script": "materialsscript"})
 CP_VASP_NAMES = {"cp-vasp", "cpvasp", "cp vasp"}
 
 
@@ -49,6 +53,22 @@ def show_limited(values, limit):
         print(f"  共 {len(values)} 项。可用 --match 筛选或增大 --limit。")
 
 
+def cpu_layout(body):
+    """Read the single-node request, without executing any user or template code."""
+    def option(name):
+        match = re.search(r"^\s*#SBATCH\s+--" + name + r"(?:=|\s+)(\d+)(?=\s|$)", body, re.M)
+        return match[1] if match else None
+    per_node = option("ntasks-per-node")
+    tasks = option("ntasks") or per_node or "?"
+    threads = option("cpus-per-task") or "?"
+    info = f"{'每节点' if per_node else '申请'} {tasks} × {threads}"
+    if "串行入口" in body:
+        info += "，脚本标注串行入口"
+    if "export MS_DFTB_AUTO=1" in body:
+        info += "，DFTB+ 按输入自动选择进程数"
+    return info
+
+
 def software(args):
     groups = {key: directories(MODULES / key) for key in ("apps", "dev-tools")}
     templates = {t: directories(TEMPLATES / (t + "_user")) for t in ("hs", "tc")}
@@ -61,10 +81,18 @@ def software(args):
         return
     raw = args.family.casefold()
     cp_vasp = raw in CP_VASP_NAMES
+    engine = MS_ENGINES.get(raw) if raw not in families else None
     family = "vasp" if cp_vasp else ALIASES.get(raw, raw)
+    if engine:
+        family = "materials-studio"
     if family not in families:
         raise SystemExit("未找到该公共软件入口。Python 库可用 env 包名查询，功能可用 docs 关键词查询。")
     terms = (args.match.casefold(), "cpvasp") if cp_vasp else (args.match.casefold(),)
+    if family == "materials-studio" and args.match.casefold() in MS_ENGINES:
+        selected = MS_ENGINES[args.match.casefold()]
+        if engine and selected != engine:
+            raise SystemExit("MS 模块名与 --match 指定的模块不一致。")
+        engine, terms = selected, ()
     modnames = [name for group in groups.values() if family in group
                 for name in modules(group[family]) if all(term in name.casefold() for term in terms)]
     def legacy_deepmd(name):
@@ -75,6 +103,17 @@ def software(args):
     show_limited(modnames, args.limit)
     if family in {"deepmd-kit", "lammps"} and any("3.2.0" in name for name in modnames):
         print("  DeePMD 3.2.0 离线版计划删除，日期待定。新作业用 deepmd-kit/3.2.0 或名称含 deepmd-3.2.0-source 的 LAMMPS。")
+    if family == "abacus" and any(name.startswith("abacus/3.11.0-beta15-") for name in modnames):
+        rule = MODULES / "apps/abacus/.modulerc.lua"
+        if rule.is_file() and 'module_version("abacus/3.10.1-8173m", "default")' in rule.read_text().splitlines():
+            print("  默认模块为 abacus/3.10.1-8173m。试用 Beta15 请在 yskit 中选择 3.11.0-beta15。")
+        print("  Beta15 单卡 LCAO 用 device gpu 和 ks_solver cusolver。HSE 的 EXX 在 CPU 执行。详见 references/abacus.md。")
+    if args.cpu_layout:
+        print("  CPU 模板按任务数 × 每任务 CPU 核数显示，实际并行度请查程序输出。")
+    if family == "materials-studio":
+        print("  MS 单节点 CPU 作业。小体系的实际进程数可能较少，详见 references/materials-studio.md。")
+    if family in {"apptainer", "singularity"}:
+        print("  运行时装在节点本地。容器启动失败时请在作业中核对 apptainer --version，详见 references/software.md。")
     if family == "gaussian":
         print("  Gaussian 通过 yskit → Gaussian → 安装到个人目录，然后使用个人 CPU 提交脚本。")
     if family == "yskit":
@@ -87,11 +126,18 @@ def software(args):
         paths = slurm_scripts(group[family]) if family in group else []
         result = []
         for p in paths:
+            if engine and p.name.casefold() != f"sub_ms2024_{engine}.sh":
+                continue
             if not all(term in str(p.relative_to(TEMPLATES)).casefold() for term in terms):
                 continue
             body = p.read_text(encoding="utf-8", errors="replace")
             partition = re.search(r"^\s*#SBATCH\s+(?:--partition[=\s]+|-p\s*)([^\s#]+)", body, re.M)
-            result.append(f"{partition[1] if partition else '见脚本'}  {p}")
+            line = f"{partition[1] if partition else '见脚本'}  {p}"
+            if args.cpu_layout:
+                if not partition or partition[1] != "cpu-8173m":
+                    continue
+                line += "\n    " + cpu_layout(body)
+            result.append(line)
         result.sort(key=legacy_deepmd)
         print(f"{'核时用户' if tier == 'hs' else '套餐用户'}匹配模板（{len(result)}）")
         show_limited(result, args.limit)
@@ -170,6 +216,8 @@ def main():
     p.add_argument("family", nargs="?")
     p.add_argument("--user-type", choices=("hs", "tc"))
     p.add_argument("--match", default="")
+    p.add_argument("--cpu-layout", action="store_true",
+                   help="只列 cpu-8173m 提交模板，显示申请的任务数 × 每任务 CPU 核数")
     p.add_argument("--limit", type=count, default=12)
     p.set_defaults(run=software)
     p = sub.add_parser("docs")

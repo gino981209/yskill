@@ -2,6 +2,8 @@
 
 [官网原文](https://yuansuan.top/docs/yskit-guide/) · [技术支持](index.md#技术支持)
 
+> 以下版本号和菜单为官网演示时的示例。当前技能版本见 `python3 /etc/codex/skills/yskill/scripts/lookup.py --version`，软件与脚本请在 login01 用 `module av` 和 `yskit` 核对。
+
 
 在登录节点进入自己的算例目录，输入 `yskit`。工具会把脚本复制到当前目录，也会按你的选择生成配置或分析已有输入。先确认当前位置；提交计算时再运行对应的 Slurm 脚本。
 
@@ -571,7 +573,7 @@ options:
 
 ## yskill
 
-**yskill 1.0.0** 是给 AI 助手阅读的鸢算集群使用指南。它可以根据你的账号类型、软件和算例，解释怎样选分区、复制脚本、读排队原因和试算并行参数。首次上手的 7 篇文档、MobaXterm 和门户截图均可离线查看。余额、套餐有效期和作业状态请查本人当前的门户、`yskit status` 或 Slurm 输出。
+**yskill** 是给 AI 助手阅读的鸢算集群使用指南。它可以根据你的账号类型、软件和算例，解释怎样选分区、复制脚本、读排队原因和试算并行参数。本安装包内的 8 篇新手文档、MobaXterm 和门户截图均可离线查看。余额、套餐有效期和作业状态请查本人当前的门户、`yskit status` 或 Slurm 输出。
 
 [下载 yskill 安装包（ZIP）](https://github.com/gino981209/yskill/releases/latest/download/yskill.zip) · [版本说明与 SHA-256 校验文件](https://github.com/gino981209/yskill/releases/latest)
 

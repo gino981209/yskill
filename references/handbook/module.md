@@ -2,6 +2,8 @@
 
 [官网原文](https://yuansuan.top/docs/module/) · [技术支持](index.md#技术支持)
 
+> 以下版本号和菜单为官网演示时的示例。当前技能版本见 `python3 /etc/codex/skills/yskill/scripts/lookup.py --version`，软件与脚本请在 login01 用 `module av` 和 `yskit` 核对。
+
 
 **在登录节点，先用 `module` 加载工具环境。** VASPKIT 的结构转换、Phonopy 的输入准备等短时操作可以直接在登录节点运行。VASP 的结构优化、自洽计算等长时间或多核任务，要在 Slurm 脚本中加载对应版本，用 `sbatch` 提交到计算节点。Phonopy 等工具遇到耗时的大体系任务，同样应提交作业。
 

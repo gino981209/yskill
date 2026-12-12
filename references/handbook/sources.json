@@ -3,7 +3,7 @@
     "cluster-usage-guide": {
       "title": "账号类型与计算资源",
       "url": "https://yuansuan.top/docs/cluster-usage-guide/",
-      "source_sha256": "ca7256bb502e03906bbec285afbadd9bb666c5799dafd5a9c83f892ad17a1a01",
+      "source_sha256": "48c8e928744fbd14e7cbe2ab07f520fae62c8da052985592bb859b576cb18733",
       "updated": "2026-12-07"
     },
     "login": {
@@ -41,6 +41,12 @@
       "url": "https://yuansuan.top/docs/linux-command/",
       "source_sha256": "32c3651c6117908650b058d456e2c295ceafbdb00011cc6e69449a7fc86c57af",
       "updated": "2026-11-30"
+    },
+    "hpc-ai-agent-research": {
+      "title": "在鸢算科技HPC集群使用AI Agent辅助科研",
+      "url": "https://yuansuan.top/docs/hpc-ai-agent-research/",
+      "source_sha256": "8eabb591578285df2488caa3dea585c4a05b6ed02f6d589c8f4e10ca00cb1512",
+      "updated": "2026-12-07"
     }
   },
   "images": {
@@ -66,6 +72,21 @@
     "/assets/guides/portal/08-upload-conflict-9b3ad94e84b1.jpg": "9b3ad94e84b17e9024f078dabbbe3e14e7795d7da1c232038f877147239f4b48",
     "/assets/guides/portal/09-editor-d5208dc1a35c.jpg": "d5208dc1a35c629b878917f6881c9f1a5881ae3f2d69d83823264ea9bd70ff58",
     "/assets/guides/portal/10-zip-download-ca9960c91e85.jpg": "ca9960c91e85ce25404e2351a7cb2d7a9583ef267c217d040afb1f97249a6975",
+    "/assets/science/codex-vasp-gpu/real-windows-4cc0cea5b6ca.png": "4cc0cea5b6ca635b4f18ed500cc8df938d9ddb5aa05ba0430a5aae7ad3a535e7",
+    "/assets/guides/ai-agent/02-keygen-560e2ff6a6fa.png": "560e2ff6a6fafa6e0d39ea4c6d050285636c05de3edea49b8fa352ee3830ac0e",
+    "/assets/guides/ai-agent/03-register-command-606b4a5472c8.png": "606b4a5472c8f4239398e5f76b2267d47a7f8fef104fcc568f7eb1c1bcdd6dee",
+    "/assets/guides/ai-agent/04-host-confirmation-ae98abda5460.png": "ae98abda5460d8d06c4c03acb614b90260e3b6d57c9b15f9869264c73cb1d0d0",
+    "/assets/guides/ai-agent/05-harness-request-c958c868b015.png": "c958c868b015acf13c16c5dba95875a69c851458e672218843f6734a0755135f",
+    "/assets/guides/ai-agent/06-harness-connection-40cb860ef82f.png": "40cb860ef82f200da3b686607980466f21eef002a4aea3bb370bee715ed07950",
+    "/assets/guides/ai-agent/07-skill-request-44fef8d88645.png": "44fef8d8864533dd535838ed257b011559eb7682f71cee655161e1c3413c788e",
+    "/assets/guides/ai-agent/08-skill-installed-4448212852a5.png": "4448212852a582e90e247d8d1dec05df98e3b6641adbf4c2b04c9770f0ee7d3a",
+    "/assets/guides/ai-agent/09-input-files-a06767536785.png": "a06767536785012214280c282a4879fd56abf0aa285563337f32a03bf0ea1212",
+    "/assets/guides/ai-agent/10-benchmark-5613fc410686.png": "5613fc4106863e1371fcf97545eeef4d0f7eb38cf666c288e358ca90847333f6",
+    "/assets/guides/ai-agent/11-recommendation-a21ad2ab7098.png": "a21ad2ab709828152d03fd6c551fc489ad9d19a3e752ff69e805ad8daa3f291f",
+    "/assets/science/codex-vasp-gpu/01-start-3ae2a64bedcc.png": "3ae2a64bedcc9290dc36e5509cc676c0a058f67389eea0b813bef590736823c7",
+    "/assets/science/codex-vasp-gpu/02-prompt-5b0e205a4fa0.png": "5b0e205a4fa0951d86058353bc0537318819cc602034aa8c5a2a89804d242dca",
+    "/assets/science/codex-vasp-gpu/03-submit-ed657973833b.png": "ed657973833b950f18fe9735035897d1846f800e159399eb35d1797ffd9a9234",
+    "/assets/science/codex-vasp-gpu/04-results-0ff9c60f4f67.png": "0ff9c60f4f678070de5ad298b5fbdb2f6ce769ff4460c96ea3b0ad8a60d93952",
     "/assets/contact/support-work-7ca785b9bbdc.png": "7ca785b9bbdcd2da054ba21f6b07a8ef7f7414c2424d591e5f2473f191ee07ea",
     "/assets/contact/support-personal-203172d342cd.png": "203172d342cdffda8f11f44f06d692736f7ec2a2408344a6f3de6c63c40836aa"
   }

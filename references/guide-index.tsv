@@ -979,6 +979,7 @@ hiphive-finite-temperature	hiPhive 有限温度力常数与频移	hiPhive专题	
 hiphive-force-exports	hiPhive 导出与下游计算接口	hiPhive专题	实际读写Phonopy、phono3py、ShengBTE和GPUMD格式，保留晶胞及原子对应。
 hiphive-force-fit	hiPhive 真实力数据拟合	hiPhive专题	用实际ABACUS Si力数据演示原子映射、正负位移分组、拟合和留出误差。
 hiphive-regularization	hiPhive 正则化与独立验证	hiPhive专题	实际比较OLS和四档Ridge强度，说明训练缩放、验证集选择及欠拟合。
+hpc-ai-agent-research	在鸢算科技HPC集群使用AI Agent辅助科研	新用户快速上手	在 Windows 用 SSH 密钥和 DeepSeek Harness 操作集群，或在登录节点用 Codex 辅助科研。用 cc-switch 切换模型服务，用 herdr 在断开 SSH 后接回终端。
 hpc-login	HPC门户操作指南	新用户快速上手	浏览器登录、账户账单、Web Shell和个人文件管理。
 lammps	LAMMPS 实操教程与实例	LAMMPS 专题	建模、势函数、平衡、续算、结构分析、力学、热输运和GPU操作的真实算例。
 lammps-accuracy	LAMMPS CPU与GPU计算准确性	LAMMPS 专题	相同构型的能量、力、压力与短时NVE对照。
