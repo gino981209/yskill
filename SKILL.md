@@ -2,7 +2,7 @@
 name: yskill
 description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、Materials Studio、ABACUS/CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
 metadata:
-  version: "1.0.7"
+  version: "1.0.13"
 ---
 
 # 鸢算科技 HPC 集群助手
@@ -17,18 +17,25 @@ metadata:
 
 ## 按软件查调优方法
 
+问 QE / Quantum ESPRESSO 的 8173M 默认进程数、旧脚本比新脚本慢、单 Γ 点或多 k 点时，先读 [QE 并行与采样](references/qe.md)，区分 pw.x、ph.x、neb.x 和 GPU 分支。
+
 问 MS、DMol³、DFTB+、Forcite 等模块的输入或并行设置时，读 [Materials Studio](references/materials-studio.md)。问为什么申请 56 核却只用 1 核，先看 [CPU 模板与实际并行度](references/benchmark.md#cpu-模板与实际并行度)。容器在某台计算节点无法启动时，读 [Apptainer 环境检查](references/software.md#apptainer-环境检查)。
+
+问 ATST-Tools、atst、ABACUS 或 DeePMD 的 NEB、Dimer、Sella 过渡态计算时，读 [ATST-Tools](references/atst-tools.md)。
+
+问 AbacusCopilot、abacp、CIF 或 POSCAR 转 STRU、ABACUS 收敛性测试和结果绘图时，读 [AbacusCopilot 操作](references/abacus.md)。
 
 问 ABACUS 版本选择、Beta15 的 GPU 运行或 HSE 求解器时，读 [ABACUS 版本与实测范围](references/abacus.md)。问 CP-VASP、恒电势或经典 VASPsol 的 GPU 提交时，先看 [CP-VASP 恒电势 GPU 版](references/vasp.md#cp-vasp-恒电势-gpu-版)，并查询当前模板。
 
 | 计算内容 | 软件指南 |
 |---|---|
+| 晶体结构预测与弛豫 | [USPEX 26.5 与 10.6](references/uspex.md)，内置 MatterSim、DPA4 或外部 VASP |
 | 电子结构 | [VASP](references/vasp.md)、[CP2K](references/cp2k.md)、[ABACUS](references/abacus.md)、[QE（Quantum ESPRESSO）](references/qe.md) |
 | 分子动力学 | [LAMMPS](references/lammps.md)、[GROMACS](references/gromacs.md)、[GPUMD](references/gpumd.md) |
 | 多孔材料吸附、甲烷等温线 | [RASPA3 与 raspalib](references/raspa3.md) |
 | 材料模拟与多模块计算 | [Materials Studio](references/materials-studio.md) |
 | 量子化学 | [Gaussian](references/gaussian.md)、[ORCA](references/orca.md)、[REST](references/rest.md) |
-| 机器学习势与结构生成 | [DeePMD-kit](references/deepmd-kit.md)、[DP-GEN](references/dpgen.md)、[MACE](references/mace.md)、[Calorine](references/calorine.md)、[MatterSim](references/mattersim.md)、[MatterGen](references/mattergen.md) |
+| 机器学习势与结构生成 | [DeePMD-kit](references/deepmd-kit.md)、[DP-GEN](references/dpgen.md)、[DPGEN2](references/dpgen2.md)、[MACE](references/mace.md)、[Calorine](references/calorine.md)、[MatterSim](references/mattersim.md)、[MatterGen](references/mattergen.md) |
 | 声子与热输运 | [Phonopy](references/phonopy.md)、[phono3py](references/phono3py.md)、[ALAMODE](references/alamode.md)、[thirdorder](references/thirdorder.md)、[ShengBTE](references/shengbte.md) |
 | Wannier 模型与分析工具 | [Wannier90](references/wannier90.md)、[WannierTools](references/wanniertools.md)、[ASE](references/ase.md)、[Bader](references/bader.md)、[Critic2](references/critic2.md)、[VASPKIT](references/vaspkit.md) |
 

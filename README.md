@@ -29,10 +29,15 @@ codex
 
 ## 按软件查调优方法
 
-[软件指南索引](SKILL.md)覆盖 29 款软件，可按名称直接打开。
+[软件指南索引](SKILL.md)收录 32 篇软件指南，可按名称直接打开。
 
 | 我的算例 | 对应指南 |
 |---|---|
+| 做 NEB 时，哪些步骤可以在登录节点完成，哪些要提交 Slurm？ | [ATST-Tools](references/atst-tools.md) |
+| 怎样用 AbacusCopilot 将 CIF 转成 STRU？ | [ABACUS 与 AbacusCopilot](references/abacus.md) |
+| 训练、探索和标注分别能用哪些分区？ | [DPGEN2](references/dpgen2.md) |
+| USPEX 26.5 和 10.6 的启动命令有什么区别？ | [USPEX](references/uspex.md) |
+| QE 的 pw.x、ph.x 和 neb.x 在 8173M 上怎样分配进程和线程？ | [Quantum ESPRESSO](references/qe.md) |
 | 为什么 DFTB+ 申请 56 核却只启动了 1 个进程？ | [Materials Studio](references/materials-studio.md) |
 | 如何区分串行入口、多线程和 MPI 脚本？ | [CPU 模板与实际并行度](references/benchmark.md#cpu-模板与实际并行度) |
 | VASP 怎么用自己的 k 点测试 KPAR、NCORE 或 NSIM？ | [VASP](references/vasp.md) |

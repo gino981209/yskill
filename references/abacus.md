@@ -51,3 +51,43 @@ Beta15 在 8173M、P100、V100 16 GB 各做了 7 组与 3.10.1 的同输入对�
 | LCAO / ELPA | 74 秒 | 184 秒 |
 
 PW 在这个例子里用单卡较快，LCAO 用 CPU 较快。Si216 的 PW 换成 2×2×2 网格后，实测单 V100 16 GB 显存不足。回答用户前应先确认基组、求解器、k 网格和卡的显存。[ABACUS 编译器、六种规模与多卡实测](https://yuansuan.top/docs/abacus-compiler-performance/)
+
+## AbacusCopilot 0.1.38.4 使用指南
+
+在 login01 进入单独的计算目录。准备好 POSCAR 或 CIF，先备份已有的 INPUT、STRU、KPT，生成操作可能覆盖同名文件。
+
+    module load abacuscopilot
+    abacuscopilot
+
+简写为 abacp。用 abacp --list-tasks 查看任务，9902 查看个人配置，9901 调整配置。首次读取配置时在 ~/.abacuscopilot/config.yaml 保存个人设置。加载模块本身不会改写 .bashrc 或激活其他 Python 环境。
+
+### 以 POSCAR 为例
+
+    abacp -task 202
+    abacp -task 101 --basis lcao --solver genelpa
+    abacp -task 301
+    cat STRU INPUT KPT
+    abacp -task 603
+
+202 生成 STRU，使用 CIF 时改用 abacp -task 201 Si.cif。101 准备自洽输入。301 生成 KPT。确认当前路径存在 STRU 引用的赝势和轨道，缺文件时先补齐。603 只做基础检查。用 vim INPUT 确认计算参数，手写 KPT 时删除 INPUT 中的 kspacing。用 Gamma 单点时同时核对 gamma_only 和 KPT。
+
+### 提交计算
+
+执行 yskit → 第一性原理计算 → ABACUS → 选择版本 → 复制 Slurm 脚本。按用户类型选择 CPU 或 GPU。核时用户 GPU 选 hs，套餐用户 GPU 选有效套餐的 tc。不要直接提交上游 602 通用脚本，604 会实际批量提交。登录节点只做轻量前后处理。
+
+LCAO 示例中 CPU 使用 device cpu 和 ks_solver genelpa，单卡 GPU 使用 device gpu 和 ks_solver cusolver。平面波可用 abacp -task 101 --basis pw，再核对 device 和 ks_solver，单卡示例使用 cg。CPU 稳定版示例为
+
+    cat sub_abacus_3.10.1_8173m.sh
+    sbatch sub_abacus_3.10.1_8173m.sh
+
+### 读取结果
+
+到各自的作业目录执行 abacp -task 701 查看自洽结果。按需要准备能带路径或态密度计算，得到相应数据后用 801 和 901 绘图。无桌面时直接输出 PNG。107 和 108 分别准备截断能、K 点测试，建议分两个目录操作，核对每个子目录的 INPUT 和 KPT 后逐个提交，结束后回各自父目录用 109 分析。测试网格上的能量不能替代正式能带路径。
+
+### 版本与数据
+
+本集群对 701、801、901 的日志及文件读取做了兼容修正。安装目录下的 source/LICENSE、source/PP-Orb/README.md 及各库说明保留原始版权与引用信息。SG15 赝势版权归加州大学董事会所有，按 CC BY-SA 4.0 使用。镧系 f-core 补充库面向三价金属，单质体系尤其需要核实适用性。其他系列请自行配置，引用及再分发请遵循各数据源说明。
+
+在 yskit 中选其他工具 → AbacusCopilot → 0.1.38.4 也能直接启动。普通硅算例在 ABACUS 3.10.1 与 3.11.0-beta15 的 CPU 和 V100 上验证过 PW、LCAO。不要将其推广为所有材料、所有求解器的验证。
+
+任务 3303 用一份 path_*frames.traj 或 00、01、02 等编号目录下的 STRU 或 POSCAR 生成 neb.yaml。检查实际参数与文件路径，运行 module load atst-tools 和 atst config validate neb.yaml，再从 yskit → 第一性原理计算 → ATST-Tools → 2.3.3 复制对应单节点脚本。已有 neb.yaml 会保留，任务不会改写个人提交脚本。详见 [ATST-Tools](atst-tools.md)。

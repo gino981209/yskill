@@ -12,7 +12,7 @@ SITE = Path(__file__).resolve().parent.parent
 MODULES = Path("/public/modulefiles")
 TEMPLATES = Path("/public/slurm_scripts")
 ENVS = Path("/public/toolkit/miniconda3/envs")
-ALIASES = {"quantum espresso": "qe", "quantum-espresso": "qe", "ms": "materials-studio",
+ALIASES = {"atst": "atst-tools", "atst_tools": "atst-tools", "abacp": "abacuscopilot", "acuscopilot": "abacuscopilot", "dp-gen2": "dpgen2", "dp-gen": "dpgen", "quantum espresso": "qe", "quantum-espresso": "qe", "ms": "materials-studio",
            "materials studio": "materials-studio", "deepmd": "deepmd-kit", "multiwfn": "multiwfn_nogui",
            "gmx": "gromacs", "g16": "gaussian", "vtst": "vtstscripts", "raspalib": "raspa3"}
 MS_ENGINES = {key: key for key in ("amorphouscell", "cantera", "castep", "dftb", "dftbpara",
@@ -101,6 +101,13 @@ def software(args):
     modnames.sort(key=legacy_deepmd)
     print(f"{family} 的匹配模块（{len(modnames)}）")
     show_limited(modnames, args.limit)
+    if family == "qe" and "qe/7.6-8173m" in modnames:
+        print("  QE 7.6 8173M 的 pw.x 默认 56×1，小体系可试 28×2。ph.x、neb.x 默认 28×2。")
+        print("  用 cat 核对个人脚本。仅无偏移的单 Γ 点且方法支持时测试 K_POINTS gamma。详见 references/qe.md。")
+    if family == "uspex" and "uspex/26.5" in modnames:
+        print("  26.5 请显式加载 module load uspex/26.5，登录节点仅查看 uspex --help 或准备文件。")
+        print("  通过 yskit 提交：ase 为内置 MatterSim / DPA4（CPU），vasp 支持 8173m、P100、V100。")
+        print("  新旧版本的启动和续算参数不同，详见 references/uspex.md。")
     if family in {"deepmd-kit", "lammps"} and any("3.2.0" in name for name in modnames):
         print("  DeePMD 3.2.0 离线版计划删除，日期待定。新作业用 deepmd-kit/3.2.0 或名称含 deepmd-3.2.0-source 的 LAMMPS。")
     if family == "abacus" and any(name.startswith("abacus/3.11.0-beta15-") for name in modnames):
@@ -116,6 +123,16 @@ def software(args):
         print("  运行时装在节点本地。容器启动失败时请在作业中核对 apptainer --version，详见 references/software.md。")
     if family == "gaussian":
         print("  Gaussian 通过 yskit → Gaussian → 安装到个人目录，然后使用个人 CPU 提交脚本。")
+    if family == "atst-tools" and modnames:
+        print("  yskit → 第一性原理计算 → ATST-Tools，选择 2.3.3（ABACUS）或 2.3.3-deepmd。")
+        print("  登录节点仅准备输入和分析，计算使用 Slurm。详见 references/atst-tools.md。")
+    if family == "abacuscopilot" and modnames:
+        print("  登录节点运行 module load abacuscopilot 后执行 abacp，也可从 yskit 的其他工具启动。")
+        print("  计算用 yskit → 第一性原理计算 → ABACUS 复制脚本。详见 references/abacus.md。")
+        return
+    if family == "dpgen2":
+        print("  执行 yskit dpgen2 生成工作流。login01 启动主控，计算通过 Slurm，详见 references/dpgen2.md。")
+        return
     if family == "yskit":
         print("  登录后执行 yskit 或 yskit status。")
     sys.dont_write_bytecode = True

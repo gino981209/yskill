@@ -19,13 +19,15 @@ vaspkit
 
 | 软件 | 用于什么 | 在哪里执行 |
 |---|---|---|
+| [ATST-Tools](atst-tools.md) | NEB、过渡态搜索及振动分析 | 登录节点准备和分析，选择 ABACUS 或 DeePMD 模板提交 Slurm |
+| [AbacusCopilot](abacus.md) | ABACUS 的结构转换、SCF 输入、收敛测试与结果绘图 | 登录节点执行 module load abacuscopilot 后运行 abacp，计算用 yskit 的 ABACUS 模板 |
 | [RASPA3、raspalib](raspa3.md) | MOF、沸石等多孔材料的吸附，蒙特卡洛采样 | 登录节点准备输入和读取结果，计算用 yskit 的单节点 CPU 模板提交 |
 | [VASP](vasp.md)、[QE](qe.md)、[ABACUS](abacus.md)、[CP2K](cp2k.md) | 周期电子结构、SCF、弛豫、能带、响应。QE 区别 pw.x、ph.x、neb.x 等组件，ABACUS 区别 PW 与 LCAO。VASP 普通、VTST、溶剂、HDF5 等按实际版本/架构选 | 计算用所选 CPU/GPU 的 Slurm 模板 |
 | GPAW、SIESTA | GPAW 实空间/LCAO/PW。SIESTA 的局域轨道、电极与 TranSIESTA/TBtrans | 选已部署的 8173M CPU 构建，MPI 或 MPI+OpenMP 以模板为准 |
 | [Gaussian](gaussian.md)、[ORCA](orca.md)、[REST](rest.md)、xTB、CREST、Molclus | 分子量化、构象及团簇搜索。REST 读 ctrl.in，Molclus 可以调用 xTB 等后端 | 计算走 Slurm。Gaussian 先在 yskit 选“安装到个人目录”，个人 CPU 模板使用节点本地 scratch。不能假设存在公共 Gaussian module。REST 的 num_threads 与每任务 CPU 数匹配。ORCA 调用模板中配置的程序，让 ORCA 自行管理并行 |
 | [Materials Studio](materials-studio.md) | 客户端导出输入，Linux 后端按 CASTEP、DMol3、Forcite 等实际模块读文件 | yskit → 第一性原理计算 → Materials Studio → 2024 → 对应模块。按模板检查输入。重算不同体系使用独立目录。公共说明在 /public/software/materials-studio/2024/README.md |
 | [LAMMPS](lammps.md)、[GROMACS](gromacs.md)、[GPUMD](gpumd.md)、SPPARKS | 经典/机器学习势 MD、生物分子 MD、NEP、动力学蒙特卡洛 | 模拟走 Slurm。LAMMPS 选择 CPU、GPU 包、KOKKOS 或 LAMMPS-DeePMD。GROMACS 区别 thread-MPI、外部 MPI。GPUMD 按 GPU 构建运行 |
-| [DeePMD-kit](deepmd-kit.md)、[MACE](mace.md)、[MatterSim](mattersim.md)、[MatterGen](mattergen.md)、[Calorine](calorine.md)、PFD-kit、DP-GEN、USPEX、ATAT | 势训练/推理、晶体生成、主动学习、结构搜索、合金团簇展开 | 单个结构格式检查可轻量操作。训练、采样、反复预测、批量候选、后端标注走 Slurm。DP-GEN 用 yskit 生成各阶段配置。MatterSim 支持 CPU/GPU。MatterGen 1.0.3 现有核时 P100/V100 单卡生成模板，个人能用的套餐模板要单独查。不要用外部数据集替换客户模型或输入 |
+| [DeePMD-kit](deepmd-kit.md)、[MACE](mace.md)、[MatterSim](mattersim.md)、[MatterGen](mattergen.md)、[Calorine](calorine.md)、PFD-kit、[DP-GEN](dpgen.md)、[DPGEN2](dpgen2.md)、[USPEX](uspex.md)、ATAT | 势训练/推理、晶体生成、主动学习、结构搜索、合金团簇展开 | 单个结构格式检查可轻量操作。训练、采样、反复预测、批量候选、后端标注走 Slurm。DP-GEN 用 yskit 生成各阶段配置。MatterSim 支持 CPU/GPU。MatterGen 1.0.3 现有核时 P100/V100 单卡生成模板，个人能用的套餐模板要单独查。不要用外部数据集替换客户模型或输入 |
 | PLUMED、Moltemplate、Packmol | 增强采样、LAMMPS 建模、初始堆积 | 小输入准备可在登录节点。PLUMED 与 LAMMPS/GROMACS 联动、长轨迹 driver 或大规模建模走 Slurm |
 | [Phonopy](phonopy.md)、[phono3py](phono3py.md)、Phonopy-Spectroscopy、[ALAMODE](alamode.md)、hiPhive、[thirdorder](thirdorder.md)、fourthorder、FourPhonon、[ShengBTE](shengbte.md)、TDEP | 位移、力常数拟合、声子和热输运 | 小结构、位移或简单绘图可在登录节点。力计算、密网格、拟合和 BTE 求解走 Slurm。ALAMODE 的 alm 与 anphon 并行能力不同，分别选模板 |
 | [Wannier90](wannier90.md)、[WannierTools](wanniertools.md)、LOBSTER、Hefei-NAMD、AMSET、BoltzTraP2 | Wannier 化、拓扑、键合分析、非绝热动力学、载流子输运 | 生产投影、传播、积分、密集插值和大规模分析走 Slurm。小输入准备/读图在登录节点。确认上游波函数、投影基组与下游工具兼容 |

@@ -302,7 +302,7 @@ compute-bench-gpumd	GPUMD：如何按原子数和晶胞形状选卡数	软件性
 compute-bench-gromacs	GROMACS：如何用 ns/day 选 PME 与卡数	软件性能实测	用水盒、RNase 和 ADH 三组输入分辨非键计算和 PME 的卸载收益，再按 ADH 的吞吐比较多卡。
 compute-bench-inference	机器学习势：MACE、DeePMD 与 Calorine 的推理速度	软件性能实测	区分原子数、帧数和批量大小，用 MACE 的硅超胞示例测量预热后的力评价速度。
 compute-bench-overview	60 项软件性能实测：按工作负载选择计算资源	软件性能实测	查 60 项软件与工作流的实测用例、资源和计时结果，按任务跳转到 CPU/GPU、并行参数或批处理的对照。
-compute-bench-qe	QE：硅晶胞扩大时，CPU 和 GPU 怎样选	软件性能实测	对照 Si16、Si64、Si216 的自洽墙时，用同一套输入复测 8173M 和 V100，并查看 CPU 核数的影响。
+compute-bench-qe	QE：硅晶胞扩大时，CPU 和 GPU 怎样选	软件性能实测	在 8173M 上比较 QE 7.6 的 56×1、48×1 和 28×2，复测 Γ 点优化，再看 Si16、Si64、Si216 的 CPU 与 V100 实测。
 compute-bench-vasp	VASP：用 Si63 空位测 KPAR 和多卡效率	软件性能实测	在固定 3×3×3 k 网格下比较 KPAR=1、2，读取 OUTCAR 的原生计时。
 cp2k-2d-cell	CP2K 二维晶胞与真空约束	CP2K专题	MoS2固定c优化面内晶胞，解释六角基矢、允许应力分量和最终结构。
 cp2k-atom-helium-practical	CP2K原子计算：氦原子的最小基组示例	CP2K专题	使用独立ATOM程序计算He单Gaussian Hartree–Fock能量，给出完整输入、解析参考与结果图。
