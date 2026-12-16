@@ -106,11 +106,11 @@ def wizard(root, choose, back, copy_script):
                     choose("提交脚本", [(True, "复制到当前目录")],
                            context=describe(catalog, selected, case, account).splitlines(), columns=1)
                     dest = copy_script(checked_template(root, selected, account), Path.cwd())
-                    notice = f"已复制到 {dest}。用 cat 查看脚本，用 vim 修改后再提交。"
+                    notice = f"脚本已复制\n文件    {dest}\n用 cat 查看脚本，用 vim 修改后再提交。"
                 except back:
                     notice = ""
                 except (ValueError, OSError) as error:
-                    notice = str(error)
+                    notice = f"未复制：{error}"
                 continue
             notice = ""
         except back:

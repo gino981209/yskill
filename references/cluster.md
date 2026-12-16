@@ -5,7 +5,8 @@
 ## 登录后先看什么
 
 ```bash
-yskit status
+# 进入后选「查询本人账户状态」，查完退出菜单
+yskit
 sinfo -o '%P %a %D %t %G'
 scontrol show partition cpu-8173m
 squeue -u "$USER" -o '%.18i %.18P %.10T %.10M %R'
@@ -27,7 +28,7 @@ Linux 用户是登录和作业身份，Slurm account 是计费账户。一个人
 
 ## 交付一份可提交的算例
 
-在自己的可写算例目录里运行 `yskit`，选择软件、版本、复制 Slurm 脚本、本人账号类型及平台。也可以用 `yskit copy` 逐层选择。`yskit list` 显示模板相对路径。用 `cat` 看实际脚本，检查分区、节点数、MPI、每进程线程、GPU 型号和卡数、输入名、输出名及程序启动命令。用 `vim` 修改（i 编辑，Esc 再输入 :wq 保存）。下面以核时用户的 CP2K 2026.2 CPU 模板为例，先准备好 input.inp 及其依赖文件。
+在自己的可写算例目录里运行 `yskit`，选择软件、版本、复制 Slurm 脚本、本人账号类型及平台。用 `cat` 看实际脚本，检查分区、节点数、MPI、每进程线程、GPU 型号和卡数、输入名、输出名及程序启动命令。用 `vim` 修改（i 编辑，Esc 再输入 :wq 保存）。下面以核时用户的 CP2K 2026.2 CPU 模板为例，先准备好 input.inp 及其依赖文件。
 
 ```bash
 yskit

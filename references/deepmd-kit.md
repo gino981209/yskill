@@ -2,7 +2,7 @@
 
 区分 dp train、dp test、Python 推理和 LAMMPS pair_style deepmd。先核对模型格式、元素顺序、后端和模板。
 
-集群已确定退役并最终删除离线安装包部署的 `deepmd-kit/3.2.0-offline`（`/public/software/deepmd-kit/3.2.0-cuda12.9`），删除日期待定。新建 3.2.0 训练、测试和推理作业使用源码版 `module load deepmd-kit/3.2.0`。
+离线版 3.2.0 及依赖它的旧 LAMMPS 和 DP-GEN 模板已从公共菜单撤下。新建 3.2.0 训练、测试和推理作业使用源码版 `module load deepmd-kit/3.2.0`。
 
 新建 LAMMPS 作业选模块名含 `deepmd-3.2.0-source` 的对应卡型构建。迁移旧脚本时，检查 `module load`、`source .../env.sh` 和显式库路径；旧的 `deepmd-3.2.0-plumed-2.9.4` 构建依赖离线库。先在源码版用原模型和少量构型核对能量、力与元素顺序，再切换后续生产作业。
 

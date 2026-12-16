@@ -10,6 +10,19 @@ vim sub_cp2k_2026.2_8173m.sh
 sbatch sub_cp2k_2026.2_8173m.sh
 ~~~
 
-以套餐用户的四张 P100 为例，先用 yskit status 确认本人有效套餐尚可用 4 卡，复制 tc_user 下 CP2K 2026.2 的 P100 脚本 sub_cp2k_2026.2_p100.sh。保留 --partition=gpu-8p100-tc、cp2k/2026.2-p100、线程变量和原 mpirun 绑核行，修改 --gres=gpu:p100-16g:4、--ntasks=4。同一算例先设 --cpus-per-task=2，再在独立目录试 4（共 16 CPU），分别 sbatch 提交。可串行完成两组以适配四卡套餐上限。历史 96 原子 PBE 在四张 P100、4×2 的时间为 52.872 秒，4×4 的收益需要用实际输入测。公开验收记录在 /public/slurm_scripts/tc_user/cp2k/2026.2/VALIDATION.md。
+以套餐用户的四张 P100 为例，先运行 `yskit`，选择「查询本人账户状态」，确认本人有效套餐尚可用 4 卡，复制 tc_user 下 CP2K 2026.2 的 P100 脚本 sub_cp2k_2026.2_p100.sh。保留 --partition=gpu-8p100-tc、cp2k/2026.2-p100、线程变量和原 mpirun 绑核行，修改 --gres=gpu:p100-16g:4、--ntasks=4。同一算例先设 --cpus-per-task=2，再在独立目录试 4（共 16 CPU），分别 sbatch 提交。可串行完成两组以适配四卡套餐上限。历史 96 原子 PBE 在四张 P100、4×2 的时间为 52.872 秒，4×4 的收益需要用实际输入测。公开验收记录在 /public/slurm_scripts/tc_user/cp2k/2026.2/VALIDATION.md。
 
 完成后读 cp2k.out 的 SCF 迭代、ENERGY、TIMING 表中 CP2K 总时间及 PROGRAM ENDED AT。核对 Slurm 退出码和内存。本站 water64 算例 8173M 为 84.755 秒，V100 16 GB 单卡为 211.28 秒。客户的基组、网格、求解器会改变瓶颈，先用真实输入测试。[CP2K CPU/GPU 实测](https://yuansuan.top/docs/compute-bench-cp2k/)
+
+## 按方法选脚本
+
+在输入目录运行 `yskit`，选择「第一性原理计算 → CP2K → 按计算方法和硬件选脚本」。选计算方法、用户类型、硬件和版本，核对模块、分区、卡数与 MPI × 线程。选「复制到当前目录」，再用 cat 阅读、vim 修改。此入口仅复制脚本，不会更改输入参数或提交作业。
+
+AI 助手在技能目录可离线查模板清单。例如：
+
+```bash
+python3 scripts/dft_select.py cp2k pbe hs cpu
+python3 scripts/dft_select.py cp2k pbe tc v100
+```
+
+pbe 对应常规 DFT，hfx 供杂化泛函对照，ri-hfx 供带辅助基组的计算。已有输入沿用原方法和版本。 hs 和 tc 分别对应核时与套餐，硬件可选 cpu、p100、v100。可加 `--version` 选择清单内的版本。脚本来自发布时的快照，提交前核对 login01 当前模板。

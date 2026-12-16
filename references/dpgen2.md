@@ -1,10 +1,10 @@
 # DPGEN2 0.1.0
 
-在 login01 用 yskit dpgen2 生成 dpgen2-work。检查账号、训练后端、模型数、训练与探索分区、VASP 版本及标注分区。模型训练和标注可选 CPU、P100、V100，向导的探索阶段使用配套的 P100 或 V100 版 LAMMPS。核时 GPU 走 hs，套餐 GPU 走相应 tc。每个 GPU 作业默认单卡，多个模型会分别排队。CPU 整节点从核时余额扣费。
+在 login01 运行 `yskit`，选择「机器学习势 → DPGEN2 → 0.1.0 → 生成主动学习工作流」，按提示生成 dpgen2-work。检查账号、训练后端、模型数、训练与探索分区、VASP 版本及标注分区。模型训练和标注可选 CPU、P100、V100，向导的探索阶段使用配套的 P100 或 V100 版 LAMMPS。核时 GPU 走 hs，套餐 GPU 走相应 tc。每个 GPU 作业默认单卡，多个模型会分别排队。CPU 整节点从核时余额扣费。
 
     module load dpgen2/0.1.0
     dpgen2 -v
-    yskit dpgen2
+    yskit
     cd dpgen2-work
     cat README.md
     cat input.json

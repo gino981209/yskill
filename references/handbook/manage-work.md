@@ -15,13 +15,13 @@
 
 ```bash
 hostname -s
-yskit status
+yskit
 sinfo
 sinfo -N -p cpu-8173m
 sinfo -p gpu-8p100-hs -o '%P %a %l %D %t %G'
 ```
 
-`yskit status` 查看自己的用户类型、余额和套餐；`sinfo` 查看集群资源。先确定自己有权使用哪个分区，再看里面有哪些资源。[账号类型与计算资源](cluster-usage-guide.md)
+`yskit`，选择「查询本人账户状态」 查看自己的用户类型、余额和套餐；`sinfo` 查看集群资源。先确定自己有权使用哪个分区，再看里面有哪些资源。[账号类型与计算资源](cluster-usage-guide.md)
 
 | 想用的资源 | 分区 | 脚本怎么写 |
 | --- | --- | --- |
@@ -133,12 +133,12 @@ squeue -j "$gpujob"
 
 <span id="使用公共模板提交"></span><span id="从准备输入到检查输出"></span>
 
-在已准备好 VASP 输入的目录操作。核时用户运行 VASP 6.6.1 普通版时，在 `yskit copy` 中依次选择「核时用户 → vasp → vasp → 6.6.1」，再选对应平台和脚本。已有同名脚本时，先核对手中的版本。[yskit使用指南](yskit-guide.md)
+在已准备好 VASP 输入的目录操作。核时用户运行 VASP 6.6.1 普通版时，输入 `yskit`，依次选择「VASP → 6.6.1 → 复制 Slurm 脚本 → 核时用户 → 普通版」，再选对应平台和脚本。已有同名脚本时，先核对手中的版本。[yskit使用指南](yskit-guide.md)
 
 ```bash
 pwd
 ls -lh INCAR POSCAR POTCAR KPOINTS
-yskit copy
+yskit
 ```
 
 以下两条路线按实际平台**任选一条**。选 8173M 后，在同一目录执行：
@@ -192,7 +192,7 @@ scontrol show job "$jobid"
 | `PD (Assoc…Limit)` 或 `PD (QOS…Limit)` | 账户或服务质量限额正在起作用。套餐用户还要核对已用卡数及本人订阅，即使分区有空卡也可能需要等 |
 | `PD (JobHeldUser)` | 作业被用户暂缓；确认可以开始时执行 `scontrol release "$jobid"` |
 | `R` / `CG` | 正在运行 / 正在收尾。最后一列显示分配到的计算节点 |
-| 提交时直接提示账户或分区无效 | 请求尚未进入队列。用 `yskit status` 核对账户、余额或套餐，再核对脚本分区与 GPU 型号 |
+| 提交时直接提示账户或分区无效 | 请求尚未进入队列。打开 `yskit`，选择「查询本人账户状态」 核对账户、余额或套餐，再核对脚本分区与 GPU 型号 |
 
 在 `scontrol show job` 中，`JobState`、`Reason` 解释当前状态，`NodeList` 是分配到的节点，`WorkDir`、`StdOut`、`StdErr` 可定位工作目录和日志。要了解某台节点，可在登录节点运行 `scontrol show node 8173m-006`，将名称换成作业实际使用的节点。
 

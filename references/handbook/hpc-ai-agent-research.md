@@ -240,11 +240,10 @@ herdr session attach vasp-study
 
 下面的 Codex 终端图是模拟演示。短测数据来自第一部分工作人员使用 DeepSeek Harness 的原案例。两种助手可以执行相同的 Slurm 工作流。
 
-先在算例目录运行 `yskit status` 查看用户类型和资源。如果是核时用户，本例选择 `gpu-8v100-16g-hs`；套餐用户需选择有效套餐对应的分区、型号和卡数。在 `yskit` 中依次选择 **VASP → 6.6.1 → 复制 Slurm 脚本 → 用户类型 → 普通版 → V100**，再用 `cat` 阅读自己将要使用的完整模板。
+先在算例目录运行 `yskit`，选择「查询本人账户状态」 查看用户类型和资源。如果是核时用户，本例选择 `gpu-8v100-16g-hs`；套餐用户需选择有效套餐对应的分区、型号和卡数。按回车返回首页，依次选择 **VASP → 6.6.1 → 复制 Slurm 脚本 → 用户类型 → 普通版 → V100**，再用 `cat` 阅读自己将要使用的完整模板。
 
 ```bash
 cd ~/test-ai
-yskit status
 yskit
 cat sub_vasp.6.6.1_v100.sh
 ```

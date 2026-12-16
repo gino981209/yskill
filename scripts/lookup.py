@@ -101,6 +101,10 @@ def software(args):
     modnames.sort(key=legacy_deepmd)
     print(f"{family} 的匹配模块（{len(modnames)}）")
     show_limited(modnames, args.limit)
+    if family in {"abacus","cp2k"}:
+        print("  运行 yskit，选择软件 → 按计算方法和硬件选脚本。")
+    if family in {"gaussian","materials-studio"}:
+        print("  默认本地临时盘。Gaussian、CASTEP、DMol³、ONETEP、QMERA 可选共享脚本，全群共一个名额。")
     if family == "qe" and "qe/7.6-8173m" in modnames:
         print("  QE 7.6 8173M 的 pw.x 默认 56×1，小体系可试 28×2。ph.x、neb.x 默认 28×2。")
         print("  用 cat 核对个人脚本。仅无偏移的单 Γ 点且方法支持时测试 K_POINTS gamma。详见 references/qe.md。")
@@ -109,7 +113,7 @@ def software(args):
         print("  通过 yskit 提交：ase 为内置 MatterSim / DPA4（CPU），vasp 支持 8173m、P100、V100。")
         print("  新旧版本的启动和续算参数不同，详见 references/uspex.md。")
     if family in {"deepmd-kit", "lammps"} and any("3.2.0" in name for name in modnames):
-        print("  DeePMD 3.2.0 离线版计划删除，日期待定。新作业用 deepmd-kit/3.2.0 或名称含 deepmd-3.2.0-source 的 LAMMPS。")
+        print("  DeePMD 3.2.0 离线版已撤下公共入口。新作业用 deepmd-kit/3.2.0 或名称含 deepmd-3.2.0-source 的 LAMMPS。")
     if family == "abacus" and any(name.startswith("abacus/3.11.0-beta15-") for name in modnames):
         rule = MODULES / "apps/abacus/.modulerc.lua"
         if rule.is_file() and 'module_version("abacus/3.10.1-8173m", "default")' in rule.read_text().splitlines():
@@ -131,19 +135,31 @@ def software(args):
         print("  计算用 yskit → 第一性原理计算 → ABACUS 复制脚本。详见 references/abacus.md。")
         return
     if family == "dpgen2":
-        print("  执行 yskit dpgen2 生成工作流。login01 启动主控，计算通过 Slurm，详见 references/dpgen2.md。")
+        print("  运行 yskit，选择机器学习势 → DPGEN2 → 0.1.0 → 生成主动学习工作流。login01 启动主控，计算通过 Slurm，详见 references/dpgen2.md。")
         return
     if family == "yskit":
-        print("  登录后执行 yskit 或 yskit status。")
+        print("  登录后运行 yskit，选择查询本人账户状态。")
     sys.dont_write_bytecode = True
     sys.path.insert(0, "/public/toolkit/yskit")
+    if family == "dpgen":
+        from dpgen_config import installed_catalog
+        catalog = installed_catalog()
+        print("  运行 yskit，选择机器学习势 → DP-GEN → 版本 → 生成 DP-GEN 配置与运行脚本。")
+        for version, module in catalog["deepmd"].items():
+            for builds in catalog["lammps"][version].values():
+                for hardware in builds.values():
+                    for backend in hardware.values():
+                        line = f"{module} → {backend}"
+                        if args.match.casefold() in line.casefold():
+                            print("  "+line)
+        return
     from yskit import slurm_scripts
     for tier in ([args.user_type] if args.user_type else ["hs", "tc"]):
         group = templates[tier]
         paths = slurm_scripts(group[family]) if family in group else []
         result = []
         for p in paths:
-            if engine and p.name.casefold() != f"sub_ms2024_{engine}.sh":
+            if engine and p.name.casefold() not in (f"sub_ms2024_{engine}.sh", f"sub_ms2024_{engine}_shared.sh"):
                 continue
             if not all(term in str(p.relative_to(TEMPLATES)).casefold() for term in terms):
                 continue

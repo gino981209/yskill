@@ -56,8 +56,32 @@ squeue -u "$USER"
 
 ## CASTEP 的临时文件与续算
 
-CASTEP 将容器的 /tmp 绑定到节点本地的作业专属目录。`.castep`、`.check` 等计算生成的结果保存在提交目录。
+常规 CASTEP 模板将容器的 /tmp 绑定到节点本地的作业专属目录。`.castep`、`.check` 等计算生成的结果保存在提交目录。
 
 启动前和运行中检查临时盘，运行期间每 2 秒检查一次。可用空间降至 30 GiB 时警告一次，剩余不超过 20 GiB 时拒绝启动或停止本次计算。作业正常结束、报错或取消均尝试清理自己的临时目录。强制中断遗留的新版目录由 CPU 节点定时复查，首次确认空闲满 30 分钟后才可能回收。请勿将需要续算的文件放到临时目录。
 
 如果出现本地盘空间不足，请向技术支持提供作业号和节点名。不要清空 /tmp。预留线是定期检查的停止条件，无法限制一次性大写入。
+
+## 本地和共享临时盘
+
+常规脚本默认使用计算节点本地盘。确认本地空间不够时，在各自独立的作业目录运行 `yskit`，选择「第一性原理计算 → Materials Studio → 2024 → 复制 Slurm 脚本 → 用户类型」，选择对应模块的「共享临时盘」。其他模块保留常规入口。已复制的旧脚本不会自动变更。
+
+| 模块 | 共享临时盘脚本 |
+|---|---|
+| CASTEP | sub_ms2024_castep_shared.sh |
+| DMol³ | sub_ms2024_dmol3_shared.sh |
+| ONETEP | sub_ms2024_onetep_shared.sh |
+| QMERA | sub_ms2024_qmera_shared.sh |
+
+以一个只含一套 CASTEP 输入的目录为例：
+
+```bash
+cat sub_ms2024_castep_shared.sh
+vim sub_ms2024_castep_shared.sh
+sbatch sub_ms2024_castep_shared.sh
+squeue -u "$USER"
+```
+
+保留脚本中的 `#SBATCH --licenses=public_scratch@data:1` 和共享模式设置。四个模块与 [Gaussian](gaussian.md) 合计只有一个共享临时盘名额，排队原因 Licenses 表示等待名额。不要手动把临时目录指向 /public，不要在已有作业运行中切换。共享盘保护线取容量的 5% 和 20 GiB 中的较大值。
+
+临时盘会被回收。检查点和结果保留在提交目录，ONETEP 的 .dkn 也要留在工作目录。CASTEP、DMol³、QMERA 遇到同名 tmp 目录、文件或链接时，请另建干净目录并复制所需输入，勿直接删除旧数据。

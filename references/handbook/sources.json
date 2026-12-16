@@ -3,7 +3,7 @@
     "cluster-usage-guide": {
       "title": "账号类型与计算资源",
       "url": "https://yuansuan.top/docs/cluster-usage-guide/",
-      "source_sha256": "48c8e928744fbd14e7cbe2ab07f520fae62c8da052985592bb859b576cb18733",
+      "source_sha256": "00894f9256af3985d55a23ee850717036351f31e94fb5d19c066fa170667408b",
       "updated": "2026-12-07"
     },
     "login": {
@@ -15,7 +15,7 @@
     "hpc-login": {
       "title": "HPC门户操作指南",
       "url": "https://yuansuan.top/docs/hpc-login/",
-      "source_sha256": "41ef59b6ba765a140268691016c3b2abbcbfeb9144b28acf754e99475e6de431",
+      "source_sha256": "cf58c5e6a67e516732c20adc39f5b63f01ec9c9cd7d1bf5240d06bc22801e185",
       "updated": "2026-11-30"
     },
     "module": {
@@ -27,25 +27,25 @@
     "yskit-guide": {
       "title": "yskit使用指南",
       "url": "https://yuansuan.top/docs/yskit-guide/",
-      "source_sha256": "45f57104b55909ec3f2ab3ea708b14ba83efa32478bf096ddfdde5e250db7bed",
+      "source_sha256": "79a44d384e194c917d8f020a3af8d1d65788c1bcfe19fa1ca5a4616a5f9df52d",
       "updated": "2026-12-07"
     },
     "manage-work": {
       "title": "slurm使用指南",
       "url": "https://yuansuan.top/docs/manage-work/",
-      "source_sha256": "5efebbdbe2418fa94d465ed4531169506c41b56a849f0f2407e081819aa20bce",
+      "source_sha256": "f8430e9da9cbcd833cd26a2d64a68ee49808f6e4ee3297534bd0a89ab305ac53",
       "updated": "2026-11-30"
     },
     "linux-command": {
       "title": "Linux常用基础命令",
       "url": "https://yuansuan.top/docs/linux-command/",
-      "source_sha256": "32c3651c6117908650b058d456e2c295ceafbdb00011cc6e69449a7fc86c57af",
+      "source_sha256": "16f5b01e82f644f0326e2c75bcdaca72c85e58f14b9d166e1523d05aaff9014b",
       "updated": "2026-11-30"
     },
     "hpc-ai-agent-research": {
       "title": "在鸢算科技HPC集群使用AI Agent辅助科研",
       "url": "https://yuansuan.top/docs/hpc-ai-agent-research/",
-      "source_sha256": "8eabb591578285df2488caa3dea585c4a05b6ed02f6d589c8f4e10ca00cb1512",
+      "source_sha256": "11f508a022b0b705fc56c9edf29c24b5985d0a0e0c9db408163100196aac5015",
       "updated": "2026-12-07"
     }
   },

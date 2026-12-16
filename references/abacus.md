@@ -91,3 +91,16 @@ LCAO 示例中 CPU 使用 device cpu 和 ks_solver genelpa，单卡 GPU 使用 d
 在 yskit 中选其他工具 → AbacusCopilot → 0.1.38.4 也能直接启动。普通硅算例在 ABACUS 3.10.1 与 3.11.0-beta15 的 CPU 和 V100 上验证过 PW、LCAO。不要将其推广为所有材料、所有求解器的验证。
 
 任务 3303 用一份 path_*frames.traj 或 00、01、02 等编号目录下的 STRU 或 POSCAR 生成 neb.yaml。检查实际参数与文件路径，运行 module load atst-tools 和 atst config validate neb.yaml，再从 yskit → 第一性原理计算 → ATST-Tools → 2.3.3 复制对应单节点脚本。已有 neb.yaml 会保留，任务不会改写个人提交脚本。详见 [ATST-Tools](atst-tools.md)。
+
+## 按方法选脚本
+
+在输入目录运行 `yskit`，选择「第一性原理计算 → ABACUS → 按计算方法和硬件选脚本」。选计算方法、用户类型、硬件和版本，核对模块、分区、卡数与 MPI × 线程。选「复制到当前目录」，再用 cat 阅读、vim 修改。此入口仅复制脚本，不会更改输入参数或提交作业。
+
+AI 助手在技能目录可离线查模板清单。例如：
+
+```bash
+python3 scripts/dft_select.py abacus pw hs cpu
+python3 scripts/dft_select.py abacus pw tc v100
+```
+
+pw 对应平面波，lcao 对应局域轨道，hse 为 LCAO 杂化泛函试用入口，仅列 3.11.0-beta15。普通项目先选 3.10.1。 hs 和 tc 分别对应核时与套餐，硬件可选 cpu、p100、v100。可加 `--version` 选择清单内的版本。脚本来自发布时的快照，提交前核对 login01 当前模板。

@@ -1,12 +1,12 @@
 # LAMMPS 并行试算
 
-先问用户采用哪种势或功能、用什么硬件、属于核时还是套餐。在技能目录离线运行下例即可查到与集群 `yskit lammps-select` 同源的模块、分区、脚本和实测范围。省略参数可列场景。将 `eam` 换为 `tersoff`、`water`、`deepmd`、`deepmd-kk`、`conp2`、`plumed` 或 `all`。硬件用 `cpu/p100/v100`，账户用 `hs/tc`。完整数据见[构建与模板表](lammps-builds.json)。回到集群可从 LAMMPS 菜单的「按势函数和硬件选脚本」复制。
+先问用户采用哪种势或功能、用什么硬件、属于核时还是套餐。在技能目录离线运行下例即可查到与集群 `yskit` → LAMMPS → 按势函数和硬件选脚本 同源的模块、分区、脚本和实测范围。省略参数可列场景。将 `eam` 换为 `tersoff`、`water`、`deepmd`、`deepmd-kk`、`conp2`、`plumed` 或 `all`。硬件用 `cpu/p100/v100`，账户用 `hs/tc`。完整数据见[构建与模板表](lammps-builds.json)。回到集群可从 LAMMPS 菜单的「按势函数和硬件选脚本」复制。
 
 ```bash
 python3 scripts/lammps_select.py --case eam --hardware p100 --account hs
 ```
 
-DeePMD 3.2.0 的新算例选 `deepmd-3.2.0-source` 系列。旧 PLUMED 2.9.4 组合依赖计划删除的离线安装，迁移步骤见 [DeePMD-kit](deepmd-kit.md)。
+DeePMD 3.2.0 的新算例选 `deepmd-3.2.0-source` 系列。旧 PLUMED 2.9.4 组合依赖已停止提供新入口的离线安装，迁移步骤见 [DeePMD-kit](deepmd-kit.md)。
 
 先看返回结果中的实测版本、显存型号和模型格式，再给出推荐。对没有收录的势，查官网指南或目标构建支持的具体样式。全量构建表中的一个模板只能说明该模块有提交入口。
 

@@ -267,6 +267,7 @@ atomsk-format-properties	Atomsk格式转换与属性保留	Atomsk专题	九种�
 atomsk-grains-voronoi	Atomsk双晶与多晶初始结构	Atomsk专题	确定晶粒中心与取向，实际生成双晶/四晶粒模型，PTM识别与结构图。
 atomsk-options	Atomsk选项与结构变换实操	Atomsk专题	41类可用选项的实际命令，包含筛选、应变、应力、缺陷初始场及边界检查。
 atomsk-trajectories	Atomsk多帧操作与辅助流程	Atomsk专题	轨迹合并拆分、平均、匹配、周期展开、插值和速度去漂移的完整命令。
+atst-tools-guide	ATST-Tools 使用指南 · 哪些操作需要提交 Slurm 作业？	ATST-Tools 专题	在登录节点准备过渡态路径，用 yskit 提交 ABACUS 或 DeePMD 作业，再从 NEB 轨迹查看能量、判断收敛并画图。
 bader-charge-grid	Bader净电荷、参考密度与网格收敛	Bader专题	以五档NaCl网格说明AECCAR合并、电子数闭合和净电荷计算。
 bader-command-options	Bader命令选项、CUBE与临界点	Bader专题	实际运行算法、区域输出、真空、Voronoi及CUBE选项，解释输出差异。
 bader-option-combinations	Bader选项组合、区域编号与密度检查	Bader专题	NaCl真实密度的17组操作，说明分析开关、区域列表与区间、原子和盆编号差异，并从导出网格核对电子积分。
@@ -602,6 +603,7 @@ dpgen-recovery	DP-GEN查看任务与断点续算	DP-GEN专题	用短命令查看
 dpgen-simplify-deviation-error	DP-GEN筛选阈值与真实误差	DP-GEN专题	分清四模型分歧、DFT标签误差与训练验证误差，查看44次原生筛选评估和实际结构、学习曲线。
 dpgen-simplify-practical	DP-GEN已有标签数据筛选实操	DP-GEN专题	用32帧真实Si DFT数据运行原生simplify，说明四模型训练、筛选、标签复用与最后的输出。
 dpgen-training-loop	DP-GEN训练、探索与再训练	DP-GEN专题	四模型委员会、四个温压条件、候选标注和第二轮训练的完整终端流程。
+dpgen2-active-learning	DPGEN2 使用指南 · 从初始数据到第一轮主动学习	DPGEN2 专题	用 yskit 配置 DeePMD-kit、LAMMPS 和 VASP，提交 Slurm 作业，查看模型偏差、标注结果和新增训练数据。
 fourphonon-auto-isotopes	FourPhonon 自动同位素参数与热导	FourPhonon专题	用真实Si力常数比较自动数据库、手动匹配和方差加倍，说明平均质量覆盖、散射开关及终端计算流程。
 fourphonon-control-reference	FourPhonon：44项CONTROL字段与用法索引	FourPhonon专题	按安装版四个namelist列出44个字段，把实际例子、默认开关和未启用的保留字段区分清楚。
 fourphonon-frequency-cutoff	FourPhonon：omega_max筛选哪些声子模	FourPhonon专题	用真实Si模型的60 rad/ps上限验证入射模筛选，说明P和WP、模式编号及中间态求和的边界。

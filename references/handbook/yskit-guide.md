@@ -24,21 +24,27 @@ yskit
  (1)  查询本人账户状态
 
  ========================================== 软件与工作流 ==========================================
+
  AI Agent
- (2)  Codex              (3)  HERDR                   (4)  CC Switch               (5)  Proxy
+ (2)  Codex             (3)  HERDR                   (4)  CC Switch               (5)  Proxy
+
  第一性原理计算
- (6)  VASP               (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
- (10) GPAW               (11) SIESTA                  (12) Materials Studio
+ (6)  VASP              (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
+ (10) GPAW              (11) SIESTA                  (12) Materials Studio
+
  分子动力学模拟
- (13) LAMMPS             (14) GROMACS                 (15) GPUMD                   (16) Packmol
- (17) Moltemplate
+ (13) LAMMPS            (14) GROMACS                 (15) GPUMD                   (16) RASPA3
+ (17) Packmol           (18) Moltemplate
+
  量子化学计算
- (18) Gaussian           (19) ORCA                    (20) REST                    (21) xTB
- (22) CREST              (23) Molclus
+ (19) Gaussian          (20) ORCA                    (21) REST                    (22) xTB
+ (23) CREST             (24) Molclus
+
  机器学习势
- (24) DeePMD-kit         (25) DP-GEN                  (26) MACE                    (27) PFD-kit
- (28) GPUMDkit           (29) Calorine
- (30) 其他工具
+ (25) DeePMD-kit        (26) DP-GEN                  (27) DPGEN2                  (28) MACE
+ (29) MatterSim         (30) PFD-kit                 (31) GPUMDkit                (32) Calorine
+
+ (33) 其他工具
 
  (0)  退出
 
@@ -50,10 +56,10 @@ yskit
 ## 2. 查询账号、核时余额、GPU 套餐和存储
 
 ```bash
-yskit status
+yskit
 ```
 
-也可以在首页选「查询本人账户状态」。以下是**演示账号**的完整输出。一个人关联多个计费账户时，按账户查看余额；“默认”标记指出默认账户。套餐用户同一位置还会显示有效 GPU 套餐及到期时间。存储栏单独列出已用、配额和剩余空间。
+在首页「账户信息」下选择「查询本人账户状态」，按回车查看。以下是**演示账号**的完整输出。一个人关联多个计费账户时，按账户查看余额；“默认”标记指出默认账户。套餐用户同一位置还会显示有效 GPU 套餐及到期时间。存储栏单独列出已用、配额和剩余空间。
 
 ```text
 账号类型：核时用户（demo_hs）
@@ -84,21 +90,27 @@ GPU 套餐
  (1)  查询本人账户状态
 
  ========================================== 软件与工作流 ==========================================
+
  AI Agent
- (2)  Codex              (3)  HERDR                   (4)  CC Switch               (5)  Proxy
+ (2)  Codex             (3)  HERDR                   (4)  CC Switch               (5)  Proxy
+
  第一性原理计算
- (6)  VASP               (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
- (10) GPAW               (11) SIESTA                  (12) Materials Studio
+ (6)  VASP              (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
+ (10) GPAW              (11) SIESTA                  (12) Materials Studio
+
  分子动力学模拟
- (13) LAMMPS             (14) GROMACS                 (15) GPUMD                   (16) Packmol
- (17) Moltemplate
+ (13) LAMMPS            (14) GROMACS                 (15) GPUMD                   (16) RASPA3
+ (17) Packmol           (18) Moltemplate
+
  量子化学计算
- (18) Gaussian           (19) ORCA                    (20) REST                    (21) xTB
- (22) CREST              (23) Molclus
+ (19) Gaussian          (20) ORCA                    (21) REST                    (22) xTB
+ (23) CREST             (24) Molclus
+
  机器学习势
- (24) DeePMD-kit         (25) DP-GEN                  (26) MACE                    (27) PFD-kit
- (28) GPUMDkit           (29) Calorine
- (30) 其他工具
+ (25) DeePMD-kit        (26) DP-GEN                  (27) DPGEN2                  (28) MACE
+ (29) MatterSim         (30) PFD-kit                 (31) GPUMDkit                (32) Calorine
+
+ (33) 其他工具
 
  (0)  退出
 
@@ -213,22 +225,9 @@ tail -n 20 cp2k.out
 
 选 GPU、扩展功能或其他版本时，重新选择对应模板。同名脚本已存在时，yskit 会提示“未复制”，可以另建算例目录或先把自己的旧脚本改名。[slurm使用指南](manage-work.md)
 
-### 从命令行查找模板
+### 在菜单中查找其他模板
 
-`yskit list` 列出全部公共脚本的相对路径，`yskit copy` 从用户类型开始逐层选择。只想看某个版本时可以筛选。下面给出这个筛选命令的完整结果。
-
-```text
-$ yskit list | grep '^hs_user/cp2k/2026.2/'
-hs_user/cp2k/2026.2/8173m/sub_cp2k_2026.2_8173m.sh
-hs_user/cp2k/2026.2/p100/sub_cp2k_2026.2_p100.sh
-hs_user/cp2k/2026.2/v100/sub_cp2k_2026.2_v100.sh
-```
-
-```bash
-yskit copy
-```
-
-在本例中依次选「核时用户 → cp2k → 2026.2 → 8173m → sub_cp2k_2026.2_8173m.sh」。需要套餐队列时按本人身份选「套餐用户」。完成后检查脚本的 `#SBATCH --partition`。
+输入 `yskit`，选择 **CP2K → 2026.2 → 复制 Slurm 脚本**。再选择用户类型和计算平台。只想查看可选模板时，在选择具体脚本前按 `0` 返回。复制完成后按 `q` 退出，用 `cat` 查看脚本里的 `#SBATCH --partition` 和输入文件名。
 
 ## 4. 查询模块命令，让 VASPKIT 在新终端可用
 
@@ -240,34 +239,23 @@ command -v vaspkit
 vaspkit
 ```
 
-想让后续 Bash 终端也能直接使用该版本，在同一版本菜单选「设为个人默认」。命令行等价操作如下，以普通用户本人身份执行。先设置，再开一个新的登录终端确认命令路径。
+希望以后打开 Bash 就能使用 VASPKIT 时，输入 `yskit`，进入「其他工具 → VASPKIT → 1.5.1」，选择「设为个人默认」。按提示确认后选择「查看个人默认」。这一操作会更新本人的 `~/.bashrc`。
 
-```bash
-yskit vaspkit-init --check
-yskit vaspkit-init --version 1.5.1
-yskit vaspkit-init --check
-```
+退出菜单，新开登录终端验证。
 
 ```bash
 command -v vaspkit
 vaspkit
 ```
 
-这个设置写入个人 `~/.bashrc`。如需恢复，在普通用户终端执行下列命令，重新登录后生效。VASPKIT 自身的运行配置 `~/.vaspkit` 和 Bash 默认环境是两项设置。
-
-```bash
-yskit vaspkit-init --remove
-yskit vaspkit-init --check
-```
+要恢复原来的加载方式，再输入 `yskit`，回到同一版本菜单选择「取消个人默认」，重新登录后生效。VASPKIT 自身的 `~/.vaspkit` 配置与 Bash 默认环境是两项设置。
 
 ## 5. 配置 ATAT，或安装 Gaussian 到个人目录
 
-`yskit init` 打开软件配置菜单。下面两种操作也可以直接按软件名进入。
-
-**ATAT**。选择「其他工具 → ATAT → 3.52 → 初始化个人配置」或执行下列命令。首次创建两个配置文件，再次执行会保留已有内容。配置完成后按相应 ATAT 工作流准备输入和计算脚本。
+**ATAT**。输入 `yskit` 后选择「其他工具 → ATAT → 3.52 → 初始化个人配置」。已有文件会保留。按 `q` 返回终端后检查生成的文件。
 
 ```bash
-yskit atat-init
+yskit
 ls -l ~/.atat.rc ~/.ezvasp.rc
 cat ~/.atat.rc ~/.ezvasp.rc
 ```
@@ -277,8 +265,13 @@ cat ~/.atat.rc ~/.ezvasp.rc
 ```bash
 mkdir -p ~/work/gaussian-first
 cd ~/work/gaussian-first
-yskit gaussian-init --yes
-yskit gaussian-init --check
+yskit
+```
+
+选择「Gaussian → 16-C.01 → 安装到个人目录」，确认安装目录后等待完成。按 `q` 退出，再检查和提交脚本。
+
+```bash
+cat sub_gaussian_8173m.sh
 ls -l sub_gaussian_8173m.sh gaussian_example.gjf README.gaussian.md
 cat gaussian_example.gjf
 bash -n sub_gaussian_8173m.sh
@@ -296,50 +289,58 @@ formchk gaussian_example.chk gaussian_example.fchk
 
 ## 6. 估算 VASP 每张 GPU 的显存
 
-从「VASP → 所用版本 → GPU 显存估算」进入，或在已有 VASP 输入的目录执行下面的命令。准备与本次计算一致的结构、参数、k 点及有权使用的 POTCAR。该步骤只读输入，可以在登录节点做。
+在含 VASP 输入文件的目录中打开菜单。
 
 ```bash
 ls INCAR POSCAR POTCAR KPOINTS
-yskit vasp-memory --path . --vasp-version 6.6.1 --gpu v100 --gpus 4
-yskit vasp-memory --path . --vasp-version 6.6.1 --gpu v100 --gpus 4 --json > memory-v100-4.json
-cat memory-v100-4.json
+yskit
 ```
 
-看报告里**占用最高的一张卡**的估算、工程范围和建议空闲显存，再与单张卡容量比较。标定之外的体系可能无法给出可靠数值。使用 Γ 单点专用程序可加 `--variant gam`；手头有与此次输入匹配的 OUTCAR 时，可以核对 `NKPTS` 后用 `--nkpts` 指定。估算参数不会替你更改 INCAR 或申请资源。[不同卡数的估算实录](https://yuansuan.top/docs/yskit-menu-workflows/)
+在「第一性原理计算」下选择 **VASP → 所用版本 → GPU 显存估算**。选择 GPU 型号、卡数和程序。例如，使用 4 张核时 V100 时选「V100 16G → 4卡，每卡1MPI → 按输入判断 std / ncl」。使用 Γ 单点专用程序时改选「Gamma 单点 gam」。
+
+看报告中占用最高的一张卡的估算值、工程范围和建议空闲显存。估算只读取输入文件，不会启动 VASP 或申请资源。改变卡数后可回到菜单重新估算。[不同卡数的估算实录](https://yuansuan.top/docs/yskit-menu-workflows/)
 
 ## 7. 生成和提交 VASP 分段能带
 
-从「VASP → 所用版本 → 分段能带工作流」进入。也可以依次使用下面的命令。以三维普通 PBE、核时用户、V100 为例，先在含 POSCAR 的算例总目录生成路径：
+在含 POSCAR 的总目录输入 `yskit`。选择 **VASP → 6.6.1 → 分段能带工作流 → 第一步：生成能带路径**。以三维晶体为例，选择 VASPKIT 1.5.1、三维体材料，使用当前目录，输出目录保留默认的 `band-kpath`。退出菜单后查看路径。
 
 ```bash
-yskit vasp-bands kpath --path . --output band-kpath --tool vaspkit --dimension 3
-ls -l band-kpath
 cat band-kpath/KPATH.in
 ```
 
-用路径工具对应的晶胞准备静态 SCF，经 Slurm 完成。这里约定收敛的静态计算存放在 `scf/`，其 POSCAR 与路径晶胞一致。下面从准备分段任务一直到提交、查询和提取。待作业成功结束后再运行最后两条命令。
+按工具提示使用匹配的晶胞，通过 Slurm 完成静态 SCF。假设结果放在 `scf` 目录。回到总目录执行以下命令。
 
 ```bash
 ls scf/{INCAR,POSCAR,POTCAR,KPOINTS,CHGCAR,OUTCAR,DOSCAR}
-yskit vasp-bands prepare --scf scf --kpath band-kpath/KPATH.in --output bands-workflow --account hs_user --node v100 --gpus 1 --vasp-version 6.6.1
+yskit
+```
+
+再次选择 **VASP → 与 SCF 相同的版本 → 分段能带工作流 → 第二步：用已完成的SCF生成分段任务**。指定 `scf` 和 `band-kpath/KPATH.in`，按用户类型、计算平台和卡数选择资源，预览后确认。退出菜单，进入生成的工作流目录。
+
+```bash
 cd bands-workflow
-yskit vasp-bands check --path .
+cat run.sh
 sbatch run.sh
-yskit vasp-bands status --path .
+squeue -u "$USER"
+```
+
+查看进度时，在总目录输入 `yskit`，回到同一版本的「分段能带工作流」，选择「查看已有工作流状态」，填入 `bands-workflow`。所有分段完成后，在 `bands-workflow` 目录执行以下命令。
+
+```bash
 bash extract.sh
 ls -l merged
 ```
 
-一个作业顺序运行各路径段。正常完成后自动拼接；中断后回到原目录重新 `sbatch run.sh`，会检查并跳过已完成段。杂化或 meta-GGA 需要匹配的 WAVECAR 和 IBZKPT，输入要求和提取文件说明见[分段能带完整指南](https://yuansuan.top/docs/vasp-bands/)。
+一个作业会顺序计算各段。中断后先确认旧作业已结束，再在原目录重新提交，已完成的段会跳过。详见[分段能带完整指南](https://yuansuan.top/docs/vasp-bands/)。
 
 ## 8. 配置 DP-GEN 的训练、探索和标注阶段
 
-在最终工作目录生成配置，之后保持目录位置。输入 `yskit dpgen`，先选用户类型，再依次选 DeePMD-kit 训练版本、后端和节点，LAMMPS 探索版本、节点、构建和卡数，最后选 VASP 标注的版本、类型、节点和资源。预览中每一行都应与计划使用的模型和分区一致。
+在最终工作目录生成配置，之后保持目录位置。输入 `yskit`，选择「DP-GEN → 版本 → 生成 DP-GEN 配置与运行脚本」，先选用户类型，再依次选 DeePMD-kit 训练版本、后端和节点，LAMMPS 探索版本、节点、构建和卡数，最后选 VASP 标注的版本、类型、节点和资源。预览中每一行都应与计划使用的模型和分区一致。
 
 ```bash
 mkdir -p ~/work/dpgen-demo
 cd ~/work/dpgen-demo
-yskit dpgen
+yskit
 ```
 
 以下是一次从选择到生成文件的完整交互记录。目录统一写成 `~/work/dpgen-demo`。此组合使用 CPU 训练、单张 P100 探索、CPU 标注。实际使用前按自己的模型和可用分区选择。
@@ -537,43 +538,25 @@ bash run.sh
 
 这里的 `run.sh` 是 DP-GEN 工作流控制入口。三个阶段按生成的 `machine.json` 向 Slurm 提交计算。更换版本或后端时另建工作目录重新生成，避免新配置混入已运行的工作流。
 
-## 9. 命令速查
+## 9. 菜单速查
 
-```bash
-yskit --help
-```
+在算例目录输入一次 `yskit`，按软件名称前的编号进入。按 `0` 返回，按 `q` 退出。
 
-```text
-usage: yskit.py [-h] [--version]
-                {menu,status,copy,init,list,atat-init,vaspkit-init,dpgen,gaussian-init,vasp-memory,vasp-bands}
-                ...
+| 想做什么 | 在首页选择 |
+|---|---|
+| 查余额、套餐和存储 | 查询本人账户状态 |
+| 复制提交脚本 | 软件名称 → 版本 → 复制 Slurm 脚本 → 用户类型 → 平台 |
+| 安装 Gaussian | Gaussian → 16-C.01 → 安装到个人目录 |
+| 配置 VASPKIT | 其他工具 → VASPKIT → 版本 → 设为个人默认 |
+| 估算显存或分段计算 | VASP → 版本 → GPU 显存估算或分段能带工作流 |
+| 生成一代 DP-GEN 配置 | DP-GEN → 版本 → 生成 DP-GEN 配置与运行脚本 |
+| 生成 [DPGEN2 工作流](https://yuansuan.top/docs/dpgen2-active-learning/) | DPGEN2 → 0.1.0 → 生成主动学习工作流 |
 
-yskit：Slurm脚本、DP-GEN、软件初始化、VASP显存与分段能带
-
-positional arguments:
-  {menu,status,copy,init,list,atat-init,vaspkit-init,dpgen,gaussian-init,vasp-memory,vasp-bands}
-    menu                交互菜单（默认）
-    status              查询本人账号类型、核时余额、GPU 套餐与存储
-    copy                交互选择最新公共 Slurm 脚本，复制到当前目录
-    init                配置 ATAT 或将 Gaussian 安装到个人目录
-    list                列出当前公共 Slurm 脚本
-    atat-init           初始化 ATAT 个人配置，不覆盖已有文件
-    vaspkit-init        设置、查看或取消本人 VASPKIT 免 module 环境
-    dpgen               交互配置 DeePMD/LAMMPS/VASP 版本与节点，生成 DP-GEN 工作流
-    gaussian-init       将 Gaussian 安装到个人目录，生成8173m脚本
-    vasp-memory         只读估算 VASP 每卡显存，不启动计算
-    vasp-bands          分段VASP能带，拼接原生VASPKIT结果
-
-options:
-  -h, --help            show this help message and exit
-  --version             show program's version number and exit
-```
-
-查看子命令的选项可运行 `yskit vaspkit-init --help`、`yskit gaussian-init --help`、`yskit vasp-memory --help` 和 `yskit vasp-bands prepare --help`。加载、切换和确认软件版本的方法见[软件环境指南](module.md)。
+加载和切换软件环境的方法见 [module 使用指南](module.md)。
 
 ## yskill
 
-**yskill** 是给 AI 助手阅读的鸢算集群使用指南。它可以根据你的账号类型、软件和算例，解释怎样选分区、复制脚本、读排队原因和试算并行参数。本安装包内的 8 篇新手文档、MobaXterm 和门户截图均可离线查看。余额、套餐有效期和作业状态请查本人当前的门户、`yskit status` 或 Slurm 输出。
+**yskill** 是给 AI 助手阅读的鸢算集群使用指南。它可以根据你的账号类型、软件和算例，解释怎样选分区、复制脚本、读排队原因和试算并行参数。本安装包内的 8 篇新手文档、MobaXterm 和门户截图均可离线查看。余额、套餐有效期和作业状态请查本人当前的门户、`yskit` 中的「查询本人账户状态」或 Slurm 输出。
 
 [下载 yskill 安装包（ZIP）](https://github.com/gino981209/yskill/releases/latest/download/yskill.zip) · [版本说明与 SHA-256 校验文件](https://github.com/gino981209/yskill/releases/latest)
 

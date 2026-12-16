@@ -1,0 +1,194 @@
+{
+  "cp2k/2026.2/hs/cpu": {
+    "module": "cp2k/2026.2-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "hs_user/cp2k/2026.2/8173m/sub_cp2k_2026.2_8173m.sh",
+    "sha256": "c8160d3f28bf5c31a06b232d0a2f18ed8cef74a7b8b53784572fdd8c6cfa04d2",
+    "layout": "28\u00d72"
+  },
+  "cp2k/2026.2/hs/p100": {
+    "module": "cp2k/2026.2-p100",
+    "partition": "gpu-8p100-hs",
+    "gres": "gpu:p100-16g:1",
+    "path": "hs_user/cp2k/2026.2/p100/sub_cp2k_2026.2_p100.sh",
+    "sha256": "73471d21e078104db10c2c6fd2c70618dd54228dd3db3d19d72c184307f75c22",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2026.2/hs/v100": {
+    "module": "cp2k/2026.2-v100",
+    "partition": "gpu-8v100-16g-hs",
+    "gres": "gpu:v100-16g:1",
+    "path": "hs_user/cp2k/2026.2/v100/sub_cp2k_2026.2_v100.sh",
+    "sha256": "1755f26095983503ba5d80ed1a17a1b0be15afb88b414c936cf97ab9eebef21d",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2026.2/tc/cpu": {
+    "module": "cp2k/2026.2-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "tc_user/cp2k/2026.2/8173m/sub_cp2k_2026.2_8173m.sh",
+    "sha256": "c8160d3f28bf5c31a06b232d0a2f18ed8cef74a7b8b53784572fdd8c6cfa04d2",
+    "layout": "28\u00d72"
+  },
+  "cp2k/2026.2/tc/p100": {
+    "module": "cp2k/2026.2-p100",
+    "partition": "gpu-8p100-tc",
+    "gres": "gpu:p100-16g:1",
+    "path": "tc_user/cp2k/2026.2/p100/sub_cp2k_2026.2_p100.sh",
+    "sha256": "1a0a79c65cd1d30fb51c9576e5594e005f68395bdd771f032630f795b0c63883",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2026.2/tc/v100": {
+    "module": "cp2k/2026.2-v100",
+    "partition": "gpu-8v100-32g-tc",
+    "gres": "gpu:v100-32g:1",
+    "path": "tc_user/cp2k/2026.2/v100/sub_cp2k_2026.2_v100.sh",
+    "sha256": "f3c53dd84be15839bf97ff8df0205e188a9a2ce6f4b38cf8e2bcd1e7b49efe82",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2025.2/hs/cpu": {
+    "module": "cp2k/2025.2-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "hs_user/cp2k/2025.2/8173m/sub_cp2k_2025.2_8173m.sh",
+    "sha256": "a9989c0632176f338a010dff1988b75c33279b78a9a68495c61904ac163a3024",
+    "layout": "28\u00d72"
+  },
+  "cp2k/2025.2/hs/p100": {
+    "module": "cp2k/2025.2-p100",
+    "partition": "gpu-8p100-hs",
+    "gres": "gpu:p100-16g:1",
+    "path": "hs_user/cp2k/2025.2/p100/sub_cp2k_2025.2_p100.sh",
+    "sha256": "b70c68d8f80bffe0593a34321f654cb2f6e8377704044cd5af53d969e5182f60",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2025.2/hs/v100": {
+    "module": "cp2k/2025.2-v100",
+    "partition": "gpu-8v100-16g-hs",
+    "gres": "gpu:v100-16g:1",
+    "path": "hs_user/cp2k/2025.2/v100/sub_cp2k_2025.2_v100.sh",
+    "sha256": "3e74be506c4ed645585892a6ed073d1c93300d355599c3be37895739a8ad23ca",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2025.2/tc/cpu": {
+    "module": "cp2k/2025.2-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "tc_user/cp2k/2025.2/8173m/sub_cp2k_2025.2_8173m.sh",
+    "sha256": "a9989c0632176f338a010dff1988b75c33279b78a9a68495c61904ac163a3024",
+    "layout": "28\u00d72"
+  },
+  "cp2k/2025.2/tc/p100": {
+    "module": "cp2k/2025.2-p100",
+    "partition": "gpu-8p100-tc",
+    "gres": "gpu:p100-16g:1",
+    "path": "tc_user/cp2k/2025.2/p100/sub_cp2k_2025.2_p100.sh",
+    "sha256": "4abe363943ffdf81d3a4ad83cd454b71f144352224a9243cdec20ac5c6fe842b",
+    "layout": "1\u00d72"
+  },
+  "cp2k/2025.2/tc/v100": {
+    "module": "cp2k/2025.2-v100",
+    "partition": "gpu-8v100-32g-tc",
+    "gres": "gpu:v100-32g:1",
+    "path": "tc_user/cp2k/2025.2/v100/sub_cp2k_2025.2_v100.sh",
+    "sha256": "a9e9b16e593eb8c887120ca52bae7483c1a0d7557521bbe54ac14fffd89b347e",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.10.1/hs/cpu": {
+    "module": "abacus/3.10.1-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "hs_user/abacus/3.10.1/8173m/sub_abacus_3.10.1_8173m.sh",
+    "sha256": "9c454baf0d0d7347f285cb21b6b23f06c27dc2128217be41ab26293f9b236869",
+    "layout": "28\u00d72"
+  },
+  "abacus/3.10.1/hs/p100": {
+    "module": "abacus/3.10.1-p100",
+    "partition": "gpu-8p100-hs",
+    "gres": "gpu:p100-16g:1",
+    "path": "hs_user/abacus/3.10.1/p100/sub_abacus_3.10.1_p100-16g.sh",
+    "sha256": "9fbbec66418d13a3e0c6f4a1c5a643453c847c4bcb7396ff68cbfa55319cd86b",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.10.1/hs/v100": {
+    "module": "abacus/3.10.1-v100",
+    "partition": "gpu-8v100-16g-hs",
+    "gres": "gpu:v100-16g:1",
+    "path": "hs_user/abacus/3.10.1/v100/sub_abacus_3.10.1_v100-16g.sh",
+    "sha256": "c171d533624d636e4072990d357a1bc3c78ba99f3f4e085c2418c541bdf4ec49",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.10.1/tc/cpu": {
+    "module": "abacus/3.10.1-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "tc_user/abacus/3.10.1/8173m/sub_abacus_3.10.1_8173m.sh",
+    "sha256": "9c454baf0d0d7347f285cb21b6b23f06c27dc2128217be41ab26293f9b236869",
+    "layout": "28\u00d72"
+  },
+  "abacus/3.10.1/tc/p100": {
+    "module": "abacus/3.10.1-p100",
+    "partition": "gpu-8p100-tc",
+    "gres": "gpu:p100-16g:1",
+    "path": "tc_user/abacus/3.10.1/p100/sub_abacus_3.10.1_p100-16g.sh",
+    "sha256": "e0c5001adb4dee175c44907570e981bee5ad41475ae5e77f3fd4ec45cf44de8a",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.10.1/tc/v100": {
+    "module": "abacus/3.10.1-v100",
+    "partition": "gpu-8v100-32g-tc",
+    "gres": "gpu:v100-32g:1",
+    "path": "tc_user/abacus/3.10.1/v100/sub_abacus_3.10.1_v100-32g.sh",
+    "sha256": "d80654f862d9b3fa1741fcdfb0e1c1f3271c6024cea62cd294cd917043d930d1",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.11.0-beta15/hs/cpu": {
+    "module": "abacus/3.11.0-beta15-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "hs_user/abacus/3.11.0-beta15/8173m/sub_abacus_3.11.0-beta15_8173m.sh",
+    "sha256": "65db0b46e6262465fe1b176d3dd7b969572587dc777899b1d60c2a27b687e8da",
+    "layout": "28\u00d72"
+  },
+  "abacus/3.11.0-beta15/hs/p100": {
+    "module": "abacus/3.11.0-beta15-p100",
+    "partition": "gpu-8p100-hs",
+    "gres": "gpu:p100-16g:1",
+    "path": "hs_user/abacus/3.11.0-beta15/p100/sub_abacus_3.11.0-beta15_p100-16g.sh",
+    "sha256": "c01e4cf466e3425b9fb4cb2d9afc5859d67b82f0544238a2ab84c579f7b60f97",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.11.0-beta15/hs/v100": {
+    "module": "abacus/3.11.0-beta15-v100",
+    "partition": "gpu-8v100-16g-hs",
+    "gres": "gpu:v100-16g:1",
+    "path": "hs_user/abacus/3.11.0-beta15/v100/sub_abacus_3.11.0-beta15_v100-16g.sh",
+    "sha256": "6489450e9f555abc6bd8e8384a8e2f911a2c88115221858f6b40df18b1538241",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.11.0-beta15/tc/cpu": {
+    "module": "abacus/3.11.0-beta15-8173m",
+    "partition": "cpu-8173m",
+    "gres": null,
+    "path": "tc_user/abacus/3.11.0-beta15/8173m/sub_abacus_3.11.0-beta15_8173m.sh",
+    "sha256": "65db0b46e6262465fe1b176d3dd7b969572587dc777899b1d60c2a27b687e8da",
+    "layout": "28\u00d72"
+  },
+  "abacus/3.11.0-beta15/tc/p100": {
+    "module": "abacus/3.11.0-beta15-p100",
+    "partition": "gpu-8p100-tc",
+    "gres": "gpu:p100-16g:1",
+    "path": "tc_user/abacus/3.11.0-beta15/p100/sub_abacus_3.11.0-beta15_p100-16g.sh",
+    "sha256": "d1bf23d479a8c81998aba514507eeb75ed8924ea969601bd4a2319fcbc61055d",
+    "layout": "1\u00d72"
+  },
+  "abacus/3.11.0-beta15/tc/v100": {
+    "module": "abacus/3.11.0-beta15-v100",
+    "partition": "gpu-8v100-32g-tc",
+    "gres": "gpu:v100-32g:1",
+    "path": "tc_user/abacus/3.11.0-beta15/v100/sub_abacus_3.11.0-beta15_v100-32g.sh",
+    "sha256": "76ac2132674e8c640416ab571e56ce19e87697a55114598b5f25a855aba3c66b",
+    "layout": "1\u00d72"
+  }
+}

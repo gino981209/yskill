@@ -251,10 +251,6 @@ module av
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.1.3-source-v100-kokkos</span>
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.1.3-source-p100-gpu</span>
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.1.3-source-p100-kokkos</span>
-<span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-v100-gpu</span>
-<span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-v100-kokkos</span>
-<span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-p100-gpu</span>
-<span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-plumed-2.9.4-p100-kokkos</span>
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-gpu</span>
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-source-v100-kokkos</span>
 <span style="max-width:100%;overflow-wrap:anywhere">lammps/22Jul2025_update6-deepmd-3.2.0-source-p100-gpu</span>
@@ -290,7 +286,6 @@ module av
 <span style="max-width:100%;overflow-wrap:anywhere">deepmd-kit/3.0.0rc0</span>
 <span style="max-width:100%;overflow-wrap:anywhere">deepmd-kit/3.0.1</span>
 <span style="max-width:100%;overflow-wrap:anywhere">deepmd-kit/3.1.3</span>
-<span style="max-width:100%;overflow-wrap:anywhere">deepmd-kit/3.2.0-offline</span>
 <span style="max-width:100%;overflow-wrap:anywhere">deepmd-kit/3.2.0 (D)</span>
 </span>
 <span class="module-av-heading" style="display:flex;align-items:center;column-gap:.8em;font-weight:bold;margin:1.55em 0 .55em"><span aria-hidden="true" style="flex:1 1 0;border-top:1px dashed currentColor;opacity:.72;font-size:0">── </span><span>GROMACS</span><span aria-hidden="true" style="flex:1 1 0;border-top:1px dashed currentColor;opacity:.72;font-size:0"> ──</span></span>

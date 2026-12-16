@@ -33,6 +33,9 @@ codex
 
 | 我的算例 | 对应指南 |
 |---|---|
+| CP2K 和 ABACUS 怎么按计算方法、用户类型和硬件选择脚本？ | [CP2K](references/cp2k.md#按方法选脚本) · [ABACUS](references/abacus.md#按方法选脚本) |
+| Gaussian、CASTEP 等临时文件超出本地磁盘时怎么办？ | [共享临时盘](references/materials-studio.md#本地和共享临时盘) |
+| 168 原子的 CP-VASP 单卡算例快了多少？ | [CPU、P100 和 V100 对照](references/vasp.md) |
 | 做 NEB 时，哪些步骤可以在登录节点完成，哪些要提交 Slurm？ | [ATST-Tools](references/atst-tools.md) |
 | 怎样用 AbacusCopilot 将 CIF 转成 STRU？ | [ABACUS 与 AbacusCopilot](references/abacus.md) |
 | 训练、探索和标注分别能用哪些分区？ | [DPGEN2](references/dpgen2.md) |

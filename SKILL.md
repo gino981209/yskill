@@ -2,7 +2,7 @@
 name: yskill
 description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、Materials Studio、ABACUS/CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
 metadata:
-  version: "1.0.13"
+  version: "1.0.14"
 ---
 
 # 鸢算科技 HPC 集群助手
@@ -38,6 +38,13 @@ metadata:
 | 机器学习势与结构生成 | [DeePMD-kit](references/deepmd-kit.md)、[DP-GEN](references/dpgen.md)、[DPGEN2](references/dpgen2.md)、[MACE](references/mace.md)、[Calorine](references/calorine.md)、[MatterSim](references/mattersim.md)、[MatterGen](references/mattergen.md) |
 | 声子与热输运 | [Phonopy](references/phonopy.md)、[phono3py](references/phono3py.md)、[ALAMODE](references/alamode.md)、[thirdorder](references/thirdorder.md)、[ShengBTE](references/shengbte.md) |
 | Wannier 模型与分析工具 | [Wannier90](references/wannier90.md)、[WannierTools](references/wanniertools.md)、[ASE](references/ase.md)、[Bader](references/bader.md)、[Critic2](references/critic2.md)、[VASPKIT](references/vaspkit.md) |
+
+## 给用户说明操作时
+
+登录节点仅输入 `yskit`，按菜单名称逐层说明，不给用户带参数的 yskit 快捷命令，也不要写死编号。选「查询本人账户状态」核对本人账号和分区。脚本复制后先用 cat 看全文、vim 调整。不要替用户直接提交试算。
+
+- 选 CP2K 或 ABACUS 时，区分方法、版本、用户类型和可用硬件。按[CP2K](references/cp2k.md)或[ABACUS](references/abacus.md)中的离线查询脚本选择模板，说明测试范围。已固定软件版本的项目保持原版本。
+- Gaussian、CASTEP、DMol³、ONETEP、QMERA 临时空间不足时，查[本地和共享临时盘](references/materials-studio.md#本地和共享临时盘)。共享版必须重新复制，五个程序共用一个名额。禁止手动清理其他作业目录。
 
 ## 查询当前模块、模板和教程
 
