@@ -2,7 +2,7 @@
 
 **CPU**　2026.2 的 8173M 模板是 28×2，模块 cp2k/2026.2-8173m。cp2k.psmp 读 input.inp，写 cp2k.out。固定 56 核先试 56×1、28×2、14×4，在各副本修改 --ntasks 和 --cpus-per-task，保留 OMP_NUM_THREADS 跟随 Slurm 及原 MPI 的绑核设置。坐标、基组、势、网格、SCF、起始波函数和输出频率保持相同。MPI 进程多时分别检查每 rank 的数据复制开销与内存。
 
-**GPU**　2026.2 核时模板默认单卡 1×2。同一张卡先比 1×2 与 1×4（如可分配），再在 2 或 4 卡上从每卡 1 MPI 开始。四卡 4×4 需要 4 张卡和 16 个 CPU 核。同步修改 --gres、--ntasks、--cpus-per-task，保留模板的 MPI 绑核和线程设置。读取分区实际 CPU/卡约束。同卡多 MPI 会共享显存，先确认基线。同一 Quickstep 方法下区分普通 DFT 与混合泛函、传统 HFX 与 RI-HFX，对照程序实际启用的 DBCSR、GRID 等后端和各步骤时间。[CP2K GPU 参数](https://yuansuan.top/docs/cp2k-gpu-parameters/)
+**GPU**　2026.2 核时模板默认单卡 1×2。同一张卡先比 1×2 与 1×4，CPU 配额允许时再加 1×8，再在 2 或 4 卡上从每卡 1 MPI 开始。四卡 4×4 需要 4 张卡和 16 个 CPU 核。同步修改 --gres、--ntasks、--cpus-per-task，保留模板的 MPI 绑核和线程设置。读取分区实际 CPU/卡约束。同卡多 MPI 会共享显存，先确认基线。同一 Quickstep 方法下区分普通 DFT 与混合泛函、传统 HFX 与 RI-HFX，对照程序实际启用的 DBCSR、GRID 等后端和各步骤时间。[CP2K GPU 参数](https://yuansuan.top/docs/cp2k-gpu-parameters/)
 
 ~~~bash
 cat sub_cp2k_2026.2_8173m.sh
@@ -26,3 +26,14 @@ python3 scripts/dft_select.py cp2k pbe tc v100
 ```
 
 pbe 对应常规 DFT，hfx 供杂化泛函对照，ri-hfx 供带辅助基组的计算。已有输入沿用原方法和版本。 hs 和 tc 分别对应核时与套餐，硬件可选 cpu、p100、v100。可加 `--version` 选择清单内的版本。脚本来自发布时的快照，提交前核对 login01 当前模板。
+
+## 单卡 V100 16 GB 的线程对照
+
+CP2K 2026.2，单点起算，每组两次。下表为程序 TIMING 中的 CP2K 平均秒数。CPU 对照用 8173M 的 28 MPI × 2 线程。GPU 每组 1 MPI，固定配额内限制可用核心并优先绑定显卡所在插槽的物理核。
+
+| 水盒 | 单卡 2 线程 | 单卡 8 线程 | 纯 CPU |
+|---|---|---|---|
+| 96 原子 | 75.68 | 56.08 | 33.06 |
+| 192 原子 | 211.46 | 149.79 | 82.15 |
+
+这两组单卡测试中，8 线程比 2 线程分别省时约 25.9% 和 29.2%，两组纯 CPU 都更快。用自己的输入复核。复制脚本后在独立目录对照 `--cpus-per-task=2`、`4`、`8`，保持单卡、单进程，检查 `OMP_NUM_THREADS` 与申请一致。记录 SCF 步数、能量、程序总时间和作业耗时。不要把这个结果直接套到其他卡型或计算方法。

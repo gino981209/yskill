@@ -19,6 +19,8 @@ vaspkit
 
 | 软件 | 用于什么 | 在哪里执行 |
 |---|---|---|
+| [ANSYS](ansys.md) | Fluent、MAPDL、CFX、Rocky 等 | `yskit ansys` 选择产品与资源，`yskit ansys --results` 查实测 |
+| [COMSOL](comsol.md) | MPH 批处理、多物理场求解 | `yskit comsol` 复制 CPU 或单卡脚本，GPU 需模型启用 cuDSS |
 | [ATST-Tools](atst-tools.md) | NEB、过渡态搜索及振动分析 | 登录节点准备和分析，选择 ABACUS 或 DeePMD 模板提交 Slurm |
 | [AbacusCopilot](abacus.md) | ABACUS 的结构转换、SCF 输入、收敛测试与结果绘图 | 登录节点执行 module load abacuscopilot 后运行 abacp，计算用 yskit 的 ABACUS 模板 |
 | [RASPA3、raspalib](raspa3.md) | MOF、沸石等多孔材料的吸附，蒙特卡洛采样 | 登录节点准备输入和读取结果，计算用 yskit 的单节点 CPU 模板提交 |

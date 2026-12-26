@@ -27,18 +27,34 @@ codex
 - `$yskill 读取当前目录的 VASP OUTCAR，给我 56 核 CPU 的 KPAR、NCORE 试算方案。`
 - `$yskill 我想用同一份 md.tpr 比较 GROMACS 的并行布局，应该改哪里、看哪个结果？`
 
+## 查询作业限制和内存
+
+在解压后的 yskill 目录可离线运行下列命令。卡数按每节点填写，输出为主机内存。
+
+~~~bash
+python3 scripts/lookup.py limits
+python3 scripts/lookup.py memory cpu-8173m
+python3 scripts/lookup.py memory gpu-8p100-hs 2
+python3 scripts/lookup.py memory gpu-8v100-16g-hs 4
+~~~
+
+在集群上可以运行 `python3 /etc/codex/skills/yskill/scripts/lookup.py software fluent --user-type hs` 列出 Fluent 核时模板，或进入 `yskit` 的「工程仿真（CAE）」选择产品和资源。
+
 ## 按软件查调优方法
 
-[软件指南索引](SKILL.md)收录 32 篇软件指南，可按名称直接打开。
+[软件指南索引](SKILL.md)收录 34 篇软件指南，可按名称直接打开。
 
 | 我的算例 | 对应指南 |
 |---|---|
+| Fluent、MAPDL 和 CFX 哪些资源做过实际求解？ | [ANSYS 2025 R2](references/ansys.md) |
+| 怎样确认 MPH 模型实际调用了 GPU？ | [COMSOL 6.4](references/comsol.md) |
+| 账户有余额却一直排队，如何查并发与内存？ | [分区规则和排查](references/cluster.md) |
 | CP2K 和 ABACUS 怎么按计算方法、用户类型和硬件选择脚本？ | [CP2K](references/cp2k.md#按方法选脚本) · [ABACUS](references/abacus.md#按方法选脚本) |
 | Gaussian、CASTEP 等临时文件超出本地磁盘时怎么办？ | [共享临时盘](references/materials-studio.md#本地和共享临时盘) |
 | 168 原子的 CP-VASP 单卡算例快了多少？ | [CPU、P100 和 V100 对照](references/vasp.md) |
 | 做 NEB 时，哪些步骤可以在登录节点完成，哪些要提交 Slurm？ | [ATST-Tools](references/atst-tools.md) |
 | 怎样用 AbacusCopilot 将 CIF 转成 STRU？ | [ABACUS 与 AbacusCopilot](references/abacus.md) |
-| 训练、探索和标注分别能用哪些分区？ | [DPGEN2](references/dpgen2.md) |
+| 怎样选择 VASP 或 DeePMD 教师模型标注？ | [DPGEN2](references/dpgen2.md) |
 | USPEX 26.5 和 10.6 的启动命令有什么区别？ | [USPEX](references/uspex.md) |
 | QE 的 pw.x、ph.x 和 neb.x 在 8173M 上怎样分配进程和线程？ | [Quantum ESPRESSO](references/qe.md) |
 | 为什么 DFTB+ 申请 56 核却只启动了 1 个进程？ | [Materials Studio](references/materials-studio.md) |

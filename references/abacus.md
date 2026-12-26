@@ -61,6 +61,12 @@ PW 在这个例子里用单卡较快，LCAO 用 CPU 较快。Si216 的 PW 换成
 
 简写为 abacp。用 abacp --list-tasks 查看任务，9902 查看个人配置，9901 调整配置。首次读取配置时在 ~/.abacuscopilot/config.yaml 保存个人设置。加载模块本身不会改写 .bashrc 或激活其他 Python 环境。
 
+### 选择 SG15 或 APNS v1
+
+AbacusCopilot 0.1.38.4 默认使用 SG15。要用 APNS，在 login01 的新算例目录加载 `abacuscopilot`，运行 `abacp`，进入任务 `101`。完成基组等选择后，在选库处选 `2`（APNS v1）。使用 LCAO 时再选 `1`（efficiency）。选择会保存到个人配置，后续直接调用任务也会沿用。用 `abacp -task 9902` 核对路径。切回默认库时重新进入选库步骤选 `1`（SG15）。
+
+APNS 含 70 种元素的赝势，其中 69 种有配套轨道。U 只有赝势，需要用平面波或另备匹配轨道。Cs 的 efficiency 默认选 10 au。当前没有 precision 系列。已核对选库与输入生成，实际计算需验证截断能、基组和收敛性。换库后检查 STRU 引用的实际文件，避免沿用旧目录的同名数据。
+
 ### 以 POSCAR 为例
 
     abacp -task 202
@@ -86,7 +92,7 @@ LCAO 示例中 CPU 使用 device cpu 和 ks_solver genelpa，单卡 GPU 使用 d
 
 ### 版本与数据
 
-本集群对 701、801、901 的日志及文件读取做了兼容修正。安装目录下的 source/LICENSE、source/PP-Orb/README.md 及各库说明保留原始版权与引用信息。SG15 赝势版权归加州大学董事会所有，按 CC BY-SA 4.0 使用。镧系 f-core 补充库面向三价金属，单质体系尤其需要核实适用性。其他系列请自行配置，引用及再分发请遵循各数据源说明。
+本集群对 701、801、901 的日志及文件读取做了兼容修正。安装目录下的 source/LICENSE、source/PP-Orb/README.md 及各库说明保留原始版权与引用信息。SG15 赝势版权归加州大学董事会所有，按 CC BY-SA 4.0 使用。镧系 f-core 补充库面向三价金属，单质体系尤其需要核实适用性。SG15 和 APNS 之外的系列请核对并自行配置，引用及再分发请遵循各数据源说明。
 
 在 yskit 中选其他工具 → AbacusCopilot → 0.1.38.4 也能直接启动。普通硅算例在 ABACUS 3.10.1 与 3.11.0-beta15 的 CPU 和 V100 上验证过 PW、LCAO。不要将其推广为所有材料、所有求解器的验证。
 

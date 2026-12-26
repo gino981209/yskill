@@ -86,6 +86,8 @@ workdir=/public/home/demo/slurm-demo/cpu-first
 
 ## 3. 怎样读脚本，怎样申请一张 GPU？
 
+CPU 分区 `cpu-8173m` 每节点主机内存默认和上限均为 180 GiB，通常省略内存选项。作业超限可能被终止，见[步骤与内存检查](../cluster.md#cpu-内存和超限排查)。
+
 <span id="slurm参数对照"></span>
 
 脚本由三部分组成：第一行选 Shell，接下来的 `#SBATCH` 行向调度器申请资源，随后才写 `module load` 和程序的运行命令。所有 `#SBATCH` 都放在第一条可执行命令前。Slurm 会展开日志名里的 `%j`；这些指令里写的 `$HOME` 等 Shell 变量不会自动展开。
@@ -96,7 +98,7 @@ workdir=/public/home/demo/slurm-demo/cpu-first
 | `-N` / `--nodes`，`-n` / `--ntasks` | 节点数、总任务数；MPI 程序通常每个任务对应一个进程 |
 | `--ntasks-per-node`，`-c` / `--cpus-per-task` | 每台节点上的进程数、每个进程申请的 CPU 数。支持混合并行的软件可用 28 个 MPI 进程 × 每进程 2 个 OpenMP 线程来使用一台 56 核节点 |
 | `--gres=gpu:型号:数量` | 每台节点申请几张指定型号的 GPU；分区、型号、程序版本三者要匹配 |
-| `--mem` 或 `--mem-per-cpu` | 分别按节点或每个已分配 CPU 申请主机内存，选一种写；卡上显存由所选 GPU 型号决定 |
+| `--mem`、`--mem-per-gpu` 或 `--mem-per-cpu` | 分别按节点、GPU 或 CPU 申请主机内存，选一种写。P100 两分区及 V100 16 GB 核时分区每卡默认 16G，最多 32G。另有[整机上限](../cluster.md#gpu-作业主机内存)。显存由显卡型号决定 |
 | `-t` / `--time` | 作业最长运行时间；例如 `01:30:00` 为 1 小时 30 分钟 |
 | `-o` / `--output`，`-e` / `--error` | 标准输出和标准错误文件名。只设置 `--output` 时，普通批处理作业默认将两者写入同一文件 |
 
@@ -189,6 +191,7 @@ scontrol show job "$jobid"
 | --- | --- |
 | `PD (Resources)` | 在等待当前请求的资源。检查是否要求同一台节点同时提供多张 GPU、足够的 CPU 和内存 |
 | `PD (Priority)` | 有更高优先级的作业先调度。保留队列位置，重复提交会产生新作业 |
+| `PD (QOSMaxJobsPerUserLimit)` | CPU 8173M 和 V100 16 GB 核时分区各自最多同时运行 10 个作业，按用户跨账户计数。用 `squeue -r -u "$USER" -t RUNNING -p 分区名` 查正在运行的数组元素和普通作业 |
 | `PD (Assoc…Limit)` 或 `PD (QOS…Limit)` | 账户或服务质量限额正在起作用。套餐用户还要核对已用卡数及本人订阅，即使分区有空卡也可能需要等 |
 | `PD (JobHeldUser)` | 作业被用户暂缓；确认可以开始时执行 `scontrol release "$jobid"` |
 | `R` / `CG` | 正在运行 / 正在收尾。最后一列显示分配到的计算节点 |

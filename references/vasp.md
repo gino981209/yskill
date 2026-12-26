@@ -21,6 +21,26 @@ P100 用 `vasp/6.4.2-p100-cpvasp`，V100 用 `vasp/6.4.2-v100-cpvasp`。在算�
 
 P100 与 V100 16 GB 的单卡静态和短程动力学已有实测。V100 32 GB 套餐使用同一 V100 构建及对应的套餐分区模板。下面的多卡调参方法适用于经过多卡验证的 VASP 构建，CP-VASP 6.4.2 的公共模板按上面单卡设置使用。
 
+## VASP 6.6.1 在 V100 32 GB 上的 CPU 配核
+
+在 `gpu-8v100-32g-tc` 用普通版 `vasp/6.6.1-v100`，每卡 1 个 MPI 进程。公共脚本的单卡起始配置是每卡 1 核。下表根据四种硅体系的 `LOOP+` 实时对照，取平均表现接近最快且较省 CPU 的试算起点。
+
+| 卡数 | `--ntasks` | `--cpus-per-task` | 总 CPU 核数 |
+|---|---|---|---|
+| 1 | 1 | 2 | 2 |
+| 2 | 2 | 4 | 8 |
+| 4 | 4 | 2 | 8 |
+
+例如两卡在脚本副本中同步设置以下三行，保留模板用 `SLURM_CPUS_PER_TASK` 设置 `OMP_NUM_THREADS` 的逻辑。
+
+```bash
+#SBATCH --gres=gpu:v100-32g:2
+#SBATCH --ntasks=2
+#SBATCH --cpus-per-task=4
+```
+
+小体系可能几乎不受益。Si216 双卡从每卡 1 核增至 4 核，计时从 264.39 秒降至 235.19 秒。Si64 四卡每卡 1 核时，原脚本、按卡绑核、绑核并优先本地内存的中位数分别为 34.63、33.32、32.71 秒。试算先保留模板启动行，再在副本里单独对照绑核。按实际分配的 CPU 集合与 GPU 拓扑选核，勿硬编码其他作业的核号。P100、V100 16 GB、8 卡及 CP-VASP 需要单独测试。
+
 ## GPU 调参
 
 单节点每卡 1 个 MPI 进程，--ntasks 与 --gres 的卡数同改，保留该版本启动器和绑核方式。NCORE=1，清除 NPAR。Γ 单点固定 KPAR=1。选择支持对应方法的可执行文件，不能仅凭 NKPTS=1 将非 Γ 点改用 vasp_gam。多 k 点固定 NSIM=32 比较合法 KPAR，再分别在前两组试 NSIM=8、16、32、64。NSIM 改变批处理和显存用量，遇到显存不足先缩小 NSIM 并记录。先单卡，再视规模、订购上限与预算试 2、4 卡。P100 与 V100 分别测。固定物理参数，检查实际 NBANDS 有无因并行分组被程序补齐。[本集群 GPU 参数扫描](https://yuansuan.top/docs/vasp-gpu-parameters/) · [VASP KPAR](https://vasp.at/wiki/KPAR) · [VASP NSIM](https://vasp.at/wiki/NSIM)

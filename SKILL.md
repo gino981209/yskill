@@ -1,19 +1,23 @@
 ---
 name: yskill
-description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、Materials Studio、ABACUS/CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
+description: 鸢算科技 HPC 集群专用。用户询问本集群的软件与 module、登录节点和 Slurm 的分工、账号分区与核时、作业并发和内存、ANSYS 与 COMSOL 工程仿真、yskit 提交脚本，或希望根据自己的科研输入选择 CPU/GPU、测试 VASP KPAR/NCORE/NSIM、Materials Studio、ABACUS/CP2K/LAMMPS/GROMACS 的 MPI 和 OpenMP 布局及其他软件性能时使用。
 metadata:
-  version: "1.0.14"
+  version: "1.1.0"
 ---
 
 # 鸢算科技 HPC 集群助手
 
+面向普通集群用户。涉及门户时只说明本人可见的功能。需工作人员协助的事项，说明应提供哪些信息，勿提供管理操作、内部路径或他人数据。
+
 用中文按用户当前工作目录、实际输入、所持账号和可用软件版本回答。给出能在鸢算集群执行的操作、预期输出中该看什么、结果文件在哪里。以登录节点上的当前 module、yskit 模板、Slurm 分区和用户个人权限为执行依据。实测数据要保留软件版本、输入规模、资源数量与计时口径。
 
 - 首次使用、登录传文件、作业排队、费用与脚本报错，先读[常见问题与第一步检查](references/common-questions.md)。需要完整步骤、表格或截图时读[离线新用户快速上手](references/handbook/index.md)。
-- 询问账号、节点、CPU/GPU、分区、核时、存储、提交或排障，读 [集群使用](references/cluster.md)。
+- 询问账号、节点、CPU/GPU、分区、核时、存储、提交或排障，读 [集群使用](references/cluster.md)。GPU 作业先核对完整分区名和每节点卡数。用 `lookup.py memory 分区名 每节点卡数` 查主机内存默认值与上限。显存单独看卡型。
 - 询问“有什么软件、怎么用、在哪里运行”，按 [软件执行位置与功能](references/software.md) 区分轻量操作、计算和工具链，运行下方查询。给软件的完整模块名、入口命令、适用功能及用户类型对应的真实模板。在目录里运行 `yskit` 复制模板，先 `cat` 看全文，再用 `vim` 说明具体改哪几行。
 - 询问“我的输入怎样最快或最省”，先按下表打开对应软件的指南，用[共用试算与计时方法](references/benchmark.md)设计对照。先检查用户指定的输入文件和已有输出，列出少量有区分度的试算，给每组 MPI、每进程线程、卡数、程序参数、比较指标及预计核时。用户只问怎么做时提供方案。用户请实际测试时按已授权资源提交，记录作业号，依据有效试算报告最快或最省的配置。
 - 软件没有单独的调优页时，从[软件执行位置与功能](references/software.md)确认运行方式，再按软件名、功能检索官网教程。
+- 作业排队或内存超限时，先用 `lookup.py limits` 查分区规则，再查本人的状态和步骤记录。遇到 MPI 启动报错，按[启动检查](references/cluster.md#mpi-启动失败)区分环境、动态库和跨节点通信。
+- 询问工程仿真时按求解器、模型格式和已验证资源选脚本。不要将能查到模板等同于已实测，也不要承诺许可证一定可用。
 
 ## 按软件查调优方法
 
@@ -29,6 +33,7 @@ metadata:
 
 | 计算内容 | 软件指南 |
 |---|---|
+| 工程仿真（CAE） | [ANSYS 2025 R2](references/ansys.md)、[COMSOL 6.4](references/comsol.md) |
 | 晶体结构预测与弛豫 | [USPEX 26.5 与 10.6](references/uspex.md)，内置 MatterSim、DPA4 或外部 VASP |
 | 电子结构 | [VASP](references/vasp.md)、[CP2K](references/cp2k.md)、[ABACUS](references/abacus.md)、[QE（Quantum ESPRESSO）](references/qe.md) |
 | 分子动力学 | [LAMMPS](references/lammps.md)、[GROMACS](references/gromacs.md)、[GPUMD](references/gpumd.md) |
@@ -48,11 +53,16 @@ metadata:
 
 ## 查询当前模块、模板和教程
 
-以下为只读查询。Y 指向包含 SKILL.md 的技能目录。示例使用 login01 公共安装位置，个人安装时替换为自己的目录。模块和模板查询在集群上执行，官网索引可在本机检索。
+以下为只读查询。Y 指向包含 SKILL.md 的技能目录。示例使用 login01 公共安装位置，个人安装时替换为自己的目录。模块和模板查询在集群上执行，内存、并发和官网标题可离线查询。
 
 ```bash
 Y=/etc/codex/skills/yskill
 python3 "$Y/scripts/lookup.py" --version
+python3 "$Y/scripts/lookup.py" limits
+python3 "$Y/scripts/lookup.py" memory cpu-8173m
+python3 "$Y/scripts/lookup.py" software ansys --user-type hs --match fluent
+python3 "$Y/scripts/lookup.py" software comsol --user-type tc
+python3 "$Y/scripts/lookup.py" memory gpu-8v100-16g-hs 4
 python3 "$Y/scripts/guide.py" login --offline --headings
 python3 "$Y/scripts/lookup.py" software
 python3 "$Y/scripts/lookup.py" software dftb+ --user-type hs --cpu-layout

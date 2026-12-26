@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""只读查询本集群公开的模块、yskit 模板、Python 环境和官网指南。"""
+"""只读查询本集群公开的模块、分区并发和作业内存、yskit 模板、Python 环境和官网指南。"""
 import argparse
 import csv
 import json
@@ -19,6 +19,13 @@ MS_ENGINES = {key: key for key in ("amorphouscell", "cantera", "castep", "dftb",
                                   "dmol3", "forcite", "gulp", "kinetix", "materialsscript",
                                   "mesodyn", "onetep", "qmera", "vamp")}
 MS_ENGINES.update({"dmol³": "dmol3", "dftb+": "dftb", "materials script": "materialsscript"})
+ANSYS_PRODUCTS = {
+    "fluent": "fluent", "mechanical apdl": "mapdl", "mapdl": "mapdl",
+    "cfx": "cfx", "cfx-pre": "pre", "cfd-post": "post", "workbench": "wb",
+    "rocky": "rocky", "ls-dyna": "lsdyna", "lsdyna": "lsdyna", "fdtd": "fdtd",
+    "aedt": "aedt", "polyflow": "polyflow", "icem": "icem", "aqwa": "aqwa",
+    "system coupling": "sysc", "turbogrid": "tg",
+}
 CP_VASP_NAMES = {"cp-vasp", "cpvasp", "cp vasp"}
 
 
@@ -85,6 +92,9 @@ def software(args):
     family = "vasp" if cp_vasp else ALIASES.get(raw, raw)
     if engine:
         family = "materials-studio"
+    product = ANSYS_PRODUCTS.get(raw) if raw not in families else None
+    if product:
+        family = "ansys"
     if family not in families:
         raise SystemExit("未找到该公共软件入口。Python 库可用 env 包名查询，功能可用 docs 关键词查询。")
     terms = (args.match.casefold(), "cpvasp") if cp_vasp else (args.match.casefold(),)
@@ -93,8 +103,13 @@ def software(args):
         if engine and selected != engine:
             raise SystemExit("MS 模块名与 --match 指定的模块不一致。")
         engine, terms = selected, ()
+    if family == "ansys" and not product and args.match.casefold() in ANSYS_PRODUCTS:
+        product = ANSYS_PRODUCTS[args.match.casefold()]
+        terms = ()
+    # A solver or device selector filters templates, not the shared CAE module.
+    module_terms = () if family in ("ansys", "comsol") else terms
     modnames = [name for group in groups.values() if family in group
-                for name in modules(group[family]) if all(term in name.casefold() for term in terms)]
+                for name in modules(group[family]) if all(term in name.casefold() for term in module_terms)]
     def legacy_deepmd(name):
         return "3.2.0-offline" in name or "deepmd-3.2.0-plumed-2.9.4" in name
 
@@ -132,9 +147,17 @@ def software(args):
         print("  登录节点仅准备输入和分析，计算使用 Slurm。详见 references/atst-tools.md。")
     if family == "abacuscopilot" and modnames:
         print("  登录节点运行 module load abacuscopilot 后执行 abacp，也可从 yskit 的其他工具启动。")
+        print("  可用 abacp 的 101 选择 APNS v1 赝势和 efficiency 轨道，默认库为 SG15。")
         print("  计算用 yskit → 第一性原理计算 → ABACUS 复制脚本。详见 references/abacus.md。")
         return
+    if family == "ansys":
+        print("  工程仿真（CAE） → ANSYS → 2025R2。yskit ansys 按求解器和资源选脚本，yskit ansys --results 查实测。详见 references/ansys.md。")
+    if family == "comsol":
+        print("  工程仿真（CAE） → COMSOL Multiphysics。yskit comsol --guide 查模型要求。GPU 模板需在模型中启用 cuDSS。详见 references/comsol.md。")
+    if family == "mace":
+        print("  mace/0.3.16 支持 DFT-D3。先检查训练参考是否已含色散修正。详见 references/mace.md。")
     if family == "dpgen2":
+        print("  FP 标注可选 VASP 或 DeePMD 教师模型。教师使用 .pth 或 .pb 冻结模型，无需 INCAR 和赝势。")
         print("  运行 yskit，选择机器学习势 → DPGEN2 → 0.1.0 → 生成主动学习工作流。login01 启动主控，计算通过 Slurm，详见 references/dpgen2.md。")
         return
     if family == "yskit":
@@ -159,6 +182,8 @@ def software(args):
         paths = slurm_scripts(group[family]) if family in group else []
         result = []
         for p in paths:
+            if product and p.parent.name.casefold() != product:
+                continue
             if engine and p.name.casefold() not in (f"sub_ms2024_{engine}.sh", f"sub_ms2024_{engine}_shared.sh"):
                 continue
             if not all(term in str(p.relative_to(TEMPLATES)).casefold() for term in terms):
@@ -240,11 +265,59 @@ def iter_header(handle):
         yield line
 
 
+# Host memory in MiB. V100 32 GB subscriptions retain the partition default.
+GPU_MEMORY = {
+    "gpu-8p100-hs": (16, 32, 124800),
+    "gpu-8p100-tc": (16, 32, 124800),
+    "gpu-8v100-16g-hs": (16, 32, 187200),
+    "gpu-8v100-32g-tc": (22, None, 187200),
+}
+
+
+def limits(args):
+    print("cpu-8173m 和 gpu-8v100-16g-hs 各自最多同时运行 10 个作业。")
+    print("按登录用户跨账户统计。数组每个运行元素计 1 个，多节点或多卡作业计 1 个。")
+    print("达到并发上限仍可提交，等待原因可见 QOSMaxJobsPerUserLimit。")
+    print("用 squeue -r -u \"$USER\" -t RUNNING -p 分区名 核查。套餐另查已购卡数。")
+    print("cpu-8173m 每节点主机内存默认及上限 180G。GPU 运行 memory 分区名 每节点卡数 查询。")
+
+
+def memory(args):
+    if args.partition == "cpu-8173m":
+        if args.cards is not None:
+            raise SystemExit("CPU 分区无需卡数，请使用 memory cpu-8173m")
+        print("cpu-8173m 每节点主机内存默认和上限均为 180G，可省略内存选项。")
+        return
+    if args.cards is None:
+        raise SystemExit("GPU 分区请提供每节点卡数，范围为 1 至 8。")
+    default_gib, cap_gib, node_mib = GPU_MEMORY[args.partition]
+    cards = args.cards
+    default = min(node_mib, cards * default_gib * 1024)
+    maximum = min(node_mib, cards * cap_gib * 1024) if cap_gib else node_mib
+
+    def unit(mib):
+        return f"{mib // 1024}G" if mib % 1024 == 0 else f"{mib}M"
+
+    print(f"{args.partition} 每节点 {cards} 卡，主机内存默认 {unit(default)}，上限 {unit(maximum)}。")
+    print(f"使用默认值时省略内存选项。按需指定时每节点最多可写 #SBATCH --mem={unit(maximum)}")
+    if cap_gib:
+        print("每卡默认 16G，最多 32G，受整机容量限制。请勿写 --mem=0。")
+    else:
+        print("V100 32 GB 套餐沿用每卡默认 22G，受整机容量限制。")
+    print("以上为主机内存。GPU 显存取决于卡型。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     version = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["version"]
     parser.add_argument("--version", action="version", version="yskill " + version)
     sub = parser.add_subparsers(required=True)
+    p = sub.add_parser("limits", help="查询并发限制和计数方式")
+    p.set_defaults(run=limits)
+    p = sub.add_parser("memory", help="查询主机内存，GPU 分区需提供每节点卡数")
+    p.add_argument("partition", choices=("cpu-8173m", *GPU_MEMORY))
+    p.add_argument("cards", nargs="?", type=int, choices=range(1, 9), help="每节点卡数")
+    p.set_defaults(run=memory)
     p = sub.add_parser("software")
     p.add_argument("family", nargs="?")
     p.add_argument("--user-type", choices=("hs", "tc"))

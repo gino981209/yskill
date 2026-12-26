@@ -2111,6 +2111,7 @@ vasp-optical-spectra	VASP 光学谱：从介电函数到吸收与反射	VASP 专
 vasp-optics-excitations-workflow-map	VASP光学与激发态：按目标选择操作流程	VASP 专题	将普通光学、GW/BSE、TDDFT、约束态能差、XPS和XANES七条实算路线串成可操作的选择表。
 vasp-orbital-projected-bands	VASP轨道投影能带	VASP 专题	从Si的PROCAR提取s、p轨道权重，读懂胖带图与投影归一化。
 vasp-orbital-susceptibility	VASP轨道磁化率计算	VASP 专题	从水分子实际线性响应输出，区分pGv/vGv结果、芯层贡献与截断能检查。
+vasp-parameter-convergence	VASP 参数收敛性测试：ENCUT、k 点、SIGMA 与真空层	VASP 专题	结构优化前，用 Si、Cu、单层 MoS₂ 和水分子的 20 组实算，学会一次只改一个参数，画出收敛曲线，判断什么时候可以停。
 vasp-performance	VASP GPU 性能实测	VASP 专题	比较CPU与P100、V100完成时间及参考核时。
 vasp-phase-stability	VASP 形成能与相稳定性入门	VASP 专题	用Cu–Au的小型实算集合学习形成能、混合焓、分解能、凸包和化学势范围。
 vasp-phonon-mean-free-path	VASP 声子寿命、平均自由程与边界散射	VASP 专题	从Phono3py实算结果拆解热导贡献，并展示简单漫散射边界近似。
@@ -2119,8 +2120,7 @@ vasp-phonon-scattering	VASP声子到动态结构因子	VASP 专题	用硅的实�
 vasp-polarization-dielectric	VASP 极化、介电与压电入门	VASP 专题	用ZnS把Berry相位极化变化、Born电荷及电子/离子响应联系起来。
 vasp-poscar-input-file	VASP输入文件：POSCAR	VASP 专题	理解POSCAR的元素、坐标和约束设置。
 vasp-potcar-input-file	VASP输入文件：POTCAR	VASP 专题	理解赝势选择，使用前确认合法授权与元素顺序。
-vasp-practical-guides	VASP实算教程导航	VASP 专题	按想计算的性质找教程，从结构、电子、光谱、热学进入对应实算流程。
-vasp-properties	VASP 体系与性质计算全景指南	VASP 专题	从晶体、表面、缺陷到电化学与激发态，按研究目标查找 VASP 原生功能、扩展工具、计算流程和适用边界。
+vasp-practical-guides	VASP 计算功能与实战教程总览	VASP 专题	按研究目标选择 VASP 计算方法。从结构优化、能带和磁性到吸附、自由能与动力学，查找对应算例、所需工具和结果判断方法。
 vasp-qha-thermodynamics	VASP 准谐自由能与热膨胀入门	VASP 专题	在五个体积分别算硅的声子，理解自由能、平衡体积和热膨胀的关系。
 vasp-qtaim-h2	VASP 全电子密度与键临界点	VASP 专题	H2全电子密度、VTST相加、Critic2原生临界点与梯度路径，完整输入、单位和网格实算对照。
 vasp-raman-tensors	VASP非共振拉曼张量	VASP 专题	用硅光学模位移前后的介电响应，提取静态拉曼张量与相对活性。
@@ -2137,7 +2137,7 @@ vasp-spin-magnetism	VASP 磁性入门：磁矩与不同磁态比较	VASP 专题	
 vasp-spin-spiral	VASP自旋螺旋与E(q)扫描	VASP 专题	用bcc铁原胞扫描四个自旋螺旋波矢，学习非共线设置、能量和局域磁矩提取。
 vasp-stm-images	VASP 分波电荷与STM图像入门	VASP 专题	从收敛Cu(111)波函数提取占据与空态窗口，绘制恒高积分LDOS示意。
 vasp-strain-bandgap	VASP应变对带隙的影响	VASP 专题	用硅的等比例晶胞应变，比较固定k网格上的电子带隙趋势。
-vasp-structure-relaxation	VASP 结构优化：晶胞、原子与二维材料	VASP 专题	分清晶胞优化与原子位置优化，参照Si、MoS₂和Cu表面的实算完成自己的结构优化。
+vasp-structure-relaxation	VASP 结构优化：晶胞、原子与二维材料	VASP 专题	用 Si、单层 MoS₂ 和 Cu(111) 实算，学会选择约束、提交优化、判断收敛并取出最终结构。
 vasp-structure-search	VASP 小规模结构搜索入门	VASP 专题	用三个随机Si初始结构演示生成候选、几何优化、能量排序和结构去重的基本流程。
 vasp-supercell-band-unfolding	VASP超胞能带展开	VASP 专题	用纯Si超胞作检查，再看固定几何Si₃Ge模型的谱权重，理解能带折叠与展开。
 vasp-surface-adsorption	VASP 表面吸附能与位点比较	VASP 专题	以H吸附Cu(111)为例，从固定底层的结构优化到一致参照下的吸附能。

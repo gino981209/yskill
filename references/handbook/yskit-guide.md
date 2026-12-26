@@ -2,7 +2,7 @@
 
 [官网原文](https://yuansuan.top/docs/yskit-guide/) · [技术支持](index.md#技术支持)
 
-> 以下版本号和菜单为官网演示时的示例。当前技能版本见 `python3 /etc/codex/skills/yskill/scripts/lookup.py --version`，软件与脚本请在 login01 用 `module av` 和 `yskit` 核对。
+> 以下入口已按集群菜单更新，示例中的版本和编号以当前屏幕为准。当前技能版本见 `python3 /etc/codex/skills/yskill/scripts/lookup.py --version`，软件与脚本请在 login01 用 `module av` 和 `yskit` 核对。
 
 
 在登录节点进入自己的算例目录，输入 `yskit`。工具会把脚本复制到当前目录，也会按你的选择生成配置或分析已有输入。先确认当前位置；提交计算时再运行对应的 Slurm 脚本。
@@ -16,42 +16,20 @@ pwd
 yskit
 ```
 
-这是当前首页。输入括号中的数字再按回车进入。`0` 返回上一级，在首页输入 `0` 退出；`q` 可以直接退出。菜单会随公共软件更新，实际操作以屏幕上的软件名和版本为准。
+按名称找到对应条目，输入当前屏幕上的数字后回车。`0` 返回上一级，在首页输入 `0` 退出。`q` 可直接退出。终端较小时「查询本人账户状态」可能显示为「查询本人账户信息」。
 
-```text
- YSKIT 0.1.0 · 鸢算科技
- ============================================ 账户信息 ============================================
- (1)  查询本人账户状态
+| 首页分类 | 常用入口 |
+|---|---|
+| 账户信息 | 查询本人账户状态 |
+| AI Agent | Codex、HERDR、CC Switch、Proxy |
+| 第一性原理计算 | VASP、Quantum ESPRESSO、ABACUS、ATST-Tools、CP2K、GPAW、SIESTA、Materials Studio |
+| 分子动力学模拟 | LAMMPS、GROMACS、GPUMD、RASPA3、Packmol、Moltemplate |
+| 量子化学计算 | Gaussian、ORCA、REST、xTB、CREST、Molclus |
+| 机器学习势 | DeePMD-kit、DP-GEN、DPGEN2、MACE、MatterSim、PFD-kit、GPUMDKit、Calorine |
+| 工程仿真（CAE） | [ANSYS](../ansys.md)、[COMSOL Multiphysics](../comsol.md) |
+| 其他工具 | VASPKIT、ATAT、AbacusCopilot 等 |
 
- ========================================== 软件与工作流 ==========================================
-
- AI Agent
- (2)  Codex             (3)  HERDR                   (4)  CC Switch               (5)  Proxy
-
- 第一性原理计算
- (6)  VASP              (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
- (10) GPAW              (11) SIESTA                  (12) Materials Studio
-
- 分子动力学模拟
- (13) LAMMPS            (14) GROMACS                 (15) GPUMD                   (16) RASPA3
- (17) Packmol           (18) Moltemplate
-
- 量子化学计算
- (19) Gaussian          (20) ORCA                    (21) REST                    (22) xTB
- (23) CREST             (24) Molclus
-
- 机器学习势
- (25) DeePMD-kit        (26) DP-GEN                  (27) DPGEN2                  (28) MACE
- (29) MatterSim         (30) PFD-kit                 (31) GPUMDkit                (32) Calorine
-
- (33) 其他工具
-
- (0)  退出
-
-请选择：
-```
-
-**账户信息**可以单独查询。**软件与工作流**中先选软件，再选版本，最后看这个版本支持的操作。AI Agent 区的 Codex、HERDR、CC Switch 和 Proxy 可查询模块加载命令。“其他工具”打开后才列出 VASPKIT 等工具。选择 LAMMPS 的 DeePMD 构建时，先进入 `lammps-deepmd`，再选具体版本。
+「软件与工作流」按上表分类显示，工程仿真紧邻其他工具上方。AI Agent 区可以查看模块加载命令。需要 LAMMPS 的 DeePMD 构建时，进入 LAMMPS 选择 `lammps-deepmd` 后再选具体版本。
 
 ## 2. 查询账号、核时余额、GPU 套餐和存储
 
@@ -82,110 +60,7 @@ GPU 套餐
 
 ## 3. 复制一个 CPU 脚本并提交
 
-以核时用户运行 CP2K 2026.2 为例。先进入已放好 CP2K 输入文件 `input.inp` 的目录，再运行 `yskit`。下面是一次真实的菜单操作，演示目录统一写成 `~/work/cp2k-demo`。
-
-```text
- YSKIT 0.1.0 · 鸢算科技
- ============================================ 账户信息 ============================================
- (1)  查询本人账户状态
-
- ========================================== 软件与工作流 ==========================================
-
- AI Agent
- (2)  Codex             (3)  HERDR                   (4)  CC Switch               (5)  Proxy
-
- 第一性原理计算
- (6)  VASP              (7)  Quantum ESPRESSO        (8)  ABACUS                  (9)  CP2K
- (10) GPAW              (11) SIESTA                  (12) Materials Studio
-
- 分子动力学模拟
- (13) LAMMPS            (14) GROMACS                 (15) GPUMD                   (16) RASPA3
- (17) Packmol           (18) Moltemplate
-
- 量子化学计算
- (19) Gaussian          (20) ORCA                    (21) REST                    (22) xTB
- (23) CREST             (24) Molclus
-
- 机器学习势
- (25) DeePMD-kit        (26) DP-GEN                  (27) DPGEN2                  (28) MACE
- (29) MatterSim         (30) PFD-kit                 (31) GPUMDkit                (32) Calorine
-
- (33) 其他工具
-
- (0)  退出
-
-请选择：9
- YSKIT · 鸢算科技
-
-
- ============================= CP2K · 选择版本 ==============================
- (1) 2026.2                              (2) 2025.2
-
- (0) 返回上一级                          (q) 退出 yskit
-
-请选择：1
- YSKIT · 鸢算科技
-
-
- ========================== CP2K 2026.2 · 选择操作 ==========================
- (1) 复制 Slurm 脚本                    (2) 查看模块加载命令
-
- (0) 返回上一级                          (q) 退出 yskit
-
-请选择：1
- YSKIT · 鸢算科技
-
- CP2K
- 2026.2
-
- ======================== 复制 Slurm 脚本 · 用户类型 ========================
- (1) 核时用户                            (2) 套餐用户
-
- (0) 返回上一级                          (q) 退出 yskit
-
-请选择：1
- YSKIT · 鸢算科技
-
- 位置：核时用户 > cp2k > 2026.2
- 复制到：~/work/cp2k-demo
-
- =========================== 复制公共 Slurm 脚本 ============================
- (1) 8173m                               (2) p100
- (3) v100
-
- (0) 返回上一级                          (q) 退出 yskit
-
-请选择：1
- YSKIT · 鸢算科技
-
- 位置：核时用户 > cp2k > 2026.2 > 8173m
- 复制到：~/work/cp2k-demo
-
- =========================== 复制公共 Slurm 脚本 ============================
- (1) sub_cp2k_2026.2_8173m.sh
-
- (0) 返回上一级                          (q) 退出 yskit
-
-请选择：1
-已复制：~/work/cp2k-demo/sub_cp2k_2026.2_8173m.sh
-来源：/public/slurm_scripts/hs_user/cp2k/2026.2/8173m/sub_cp2k_2026.2_8173m.sh
-检查资源和输入文件后提交：sbatch sub_cp2k_2026.2_8173m.sh
- YSKIT · 鸢算科技
-
-
- ========================== CP2K 2026.2 · 选择操作 ==========================
- (1) 复制 Slurm 脚本                    (2) 查看模块加载命令
-
- (0) 返回上一级                          (q) 退出 yskit
- 已复制：~/work/cp2k-demo/sub_cp2k_2026.2_8173m.sh
- 来源：/public/slurm_scripts/hs_user/cp2k/2026.2/8173m/sub_cp2k_2026.2_8173m.
- sh
- 检查资源和输入文件后提交：sbatch sub_cp2k_2026.2_8173m.sh
-
-请选择：q
-
-已退出。
-```
+以核时用户运行 CP2K 2026.2 为例。先进入已放好 CP2K 输入文件 `input.inp` 的目录，再运行 `yskit`。在「第一性原理计算」下选择 CP2K。按方法选型时进入「按计算方法和硬件选脚本」，核对方法、版本、账户与硬件。已知版本时可直接选 2026.2 → 复制 Slurm 脚本 → 核时用户 → 8173M。确认文件名 `sub_cp2k_2026.2_8173m.sh`，复制后按 `q` 退出。
 
 复制后检查脚本。模板文件名和命令里的输入名必须与实际文件一致。下面是此次复制得到的完整脚本。
 
@@ -202,13 +77,17 @@ cat sub_cp2k_2026.2_8173m.sh
 #SBATCH --cpus-per-task=2
 #SBATCH --output=%j.out
 
+# 文件设置：只修改双引号里的名称。
+INPUT_FILE="input.inp"  # 输入文件
+
 module load cp2k/2026.2-8173m || exit $?
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 export OMP_PLACES=cores
 export OMP_PROC_BIND=close
 export I_MPI_PIN_DOMAIN=omp
 
-mpirun -np "${SLURM_NTASKS}" "${CP2K_ROOT}/bin/cp2k.psmp" -i input.inp -o cp2k.out
+ulimit -s unlimited
+mpirun -np "${SLURM_NTASKS}" "${CP2K_ROOT}/bin/cp2k.psmp" -i "$INPUT_FILE" -o cp2k.out
 ```
 
 这个模板申请一台 8173M 节点，用 28 个 MPI 进程、每进程 2 个 OpenMP 线程，读取 `input.inp`，把程序输出写到 `cp2k.out`。有自己的输入后按下面的顺序检查、提交和查询。第一条命令应列出你的输入文件。
@@ -549,8 +428,10 @@ bash run.sh
 | 安装 Gaussian | Gaussian → 16-C.01 → 安装到个人目录 |
 | 配置 VASPKIT | 其他工具 → VASPKIT → 版本 → 设为个人默认 |
 | 估算显存或分段计算 | VASP → 版本 → GPU 显存估算或分段能带工作流 |
+| 选择 ANSYS 求解器和资源 | 工程仿真（CAE） → ANSYS → 2025R2 → 按产品、节点和计算资源选脚本 |
+| 提交 COMSOL 模型 | 工程仿真（CAE） → COMSOL Multiphysics → 版本 → 复制 Slurm 脚本 |
 | 生成一代 DP-GEN 配置 | DP-GEN → 版本 → 生成 DP-GEN 配置与运行脚本 |
-| 生成 [DPGEN2 工作流](https://yuansuan.top/docs/dpgen2-active-learning/) | DPGEN2 → 0.1.0 → 生成主动学习工作流 |
+| 生成 [DPGEN2 工作流](https://yuansuan.top/docs/dpgen2-active-learning/) | DPGEN2 → 0.1.0 → 生成主动学习工作流 → [FP 标注方式](../dpgen2.md)，选 VASP 或 DeePMD 教师模型 |
 
 加载和切换软件环境的方法见 [module 使用指南](module.md)。
 
